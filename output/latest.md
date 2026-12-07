@@ -1,127 +1,127 @@
-# 具身智能日报｜2026-12-06
+# 具身智能日报｜2026-12-07
 
-## 1. [RoboMo: Bridging Humanoid Motion Generation and Whole-Body Dynamics via a Motion-Tracker-Guided Differentiable World Model](https://arxiv.org/abs/2612.06159v1)
+## 1. [Denoising Predictive Coding: End-to-End Generative World Models](https://arxiv.org/abs/2612.07941v1)
 
-RoboMo面向人形机器人从高层任务指令到自主、稳定全身控制的转化缺口，针对现有系统依赖预规划轨迹或遥操作的问题，提出条件驱动的运动生成与控制框架。该方法以运动跟踪器引导可微世界模型，将人体式运动生成与全身动力学联系起来，使策略能够预测动作的物理后果，再形成可执行动作。研究重点并非单纯生成自然姿态，而是让高层条件、跟踪目标与动力学约束协同，为复杂全身任务的自主控制提供可行路径。
+论文研究如何从部分可观测的真实环境中学习随机世界模型，指出现有方法常在像素空间或以重建为目标训练，容易使高层动态结构被感知细节掩盖。Denoising Predictive Coding 将表征学习与动力学建模端到端结合，通过去噪预测编码生成环境演化，使潜在表示直接面向可行动预测，而非只还原观测。该模型希望为后续策略学习与规划提供统一基础，把环境表征、未来预测和控制所需信息放在同一学习框架中。
 
-**为什么重要：** 该框架把运动生成、物理预测与全身控制纳入同一闭环，有助于提升人形机器人复杂动作的可执行性，并减少对预规划轨迹和人工遥操作的依赖。
+**为什么重要：** 这项工作把世界模型的评价重心从像素重建转向可行动预测，有助于提升机器人在不完全观测下学习策略和规划时所需表征的质量。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-04 01:45
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-05 02:41
 
-## 2. [S$^2$Mem: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models](https://arxiv.org/abs/2612.06133v1)
+## 2. [A Simple World Action Model](https://arxiv.org/abs/2612.07966v1)
 
-S²Mem研究记忆增强视觉—语言—动作模型在长时程操作中的“双重稀疏”：决定性视觉线索只在执行中短暂出现，而多数示范动作仅凭当前画面即可预测，常规动作微调因而削弱历史读取及动作对记忆的依赖。论文从稀疏线索中构建与决策相关的记忆，使模型不仅保存历史，还能在关键时刻调用真正影响动作的信息。该问题直接关联长任务中的状态恢复、因果依据保持和抗干扰能力，也为检验VLA是否实际使用记忆提供清晰切入点。
+论文探讨世界动作模型能否以简洁结构完成下一动作块预测，并将研究范围限定在训练中已经见过的任务，重新审视下游视觉微调、未来想象与迭代动作去噪等常见组件。该方法以当前观测为条件，把视觉世界建模与动作预测直接衔接，避免继续叠加生成与控制模块。其核心是检验复杂机制是否确实为良好策略性能所必需，从而寻找最小而有效的模型组成，而非默认更复杂的设计必然更好。
 
-**为什么重要：** 这项工作将记忆研究从“是否存储历史”推进到“是否在决策时读取关键线索”，为长时程VLA的能力评估、状态恢复与抗干扰训练提供依据。
+**为什么重要：** 该研究为辨析世界动作模型中各组件的实际贡献提供参照，有助于减少不必要的生成与训练开销，并明确简洁策略设计的适用边界。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-04 01:35
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-05 02:55
 
-## 3. [DemoPrior: Learning a One-Shot Demo-to-Action Policy for Unseen Robot Tasks](https://arxiv.org/abs/2612.06043v1)
+## 3. [LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation](https://arxiv.org/abs/2612.07734v1)
 
-DemoPrior提出由单段示范视频直接生成动作的VLA策略，目标是让机器人面对训练中未出现的操作任务时，仍能仅凭一次演示完成模仿。论文指出，已有方法或依赖训练任务及其变化范围内的适应机制，泛化受任务覆盖度限制，或只把测试时演示作为弱条件信号和轨迹提示。该研究将示范本身转化为更强的动作先验，重点考察视频理解、任务结构提取与动作生成能否形成闭环，为低样本、开放任务的机器人学习提供统一路径。
+LiteVA 面向任务已由上游调度器明确指定的工业工作站，认为通用视觉—语言—动作模型为开放语言接地和跨任务迁移扩展至数十亿参数，在这类封闭场景中会带来冗余。该策略以任务条件、视觉和本体感知观测为输入，直接映射为动作，参数量仅为9.54M。研究重点是构造紧凑的实时视觉—动作策略，为资源受限的工业控制器和任务边界清晰的机械臂操作提供轻量方案，不以开放式语言任务泛化为目标。
 
-**为什么重要：** 若单段示范能有效约束动作生成，机器人对新任务的数据与再训练需求有望下降，并为开放场景中的快速技能迁移和少样本学习提供通用接口。
+**为什么重要：** 在任务定义明确的工业操作中，紧凑策略有望降低控制器算力与部署负担，说明参数规模并非实时机器人落地的唯一优化方向。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-04 00:43
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-05 00:10
 
-## 4. [智元机器人进入西门子德国工厂，参与真实生产环境作业](https://news.google.com/rss/articles/CBMiUEFVX3lxTE1Pem9ORUJlR0tzaExlSDEyOUxqd3BwWUxvck5RakN2M0x1U2hnZ1dia0tvLUNCa3ZtdzgtSWppaTZkX3NUMDVOZUY1Q3ZnMW5v?oc=5)
+## 4. [TempoLAM: Stable Event Content and Adaptive Temporal Alignment for Long-Horizon Manipulation](https://arxiv.org/abs/2612.07906v1)
 
-盖世汽车报道，智元机器人已进入西门子德国工厂参与实际作业，使中国具身智能产品进入海外大型制造企业的真实生产环境。与展会演示相比，工厂场景更强调任务稳定性、现场适配和持续运行能力，可作为观察人形机器人工业落地的直接案例；现有信息未披露具体机型、投放数量、承担工序及是否属于正式量产部署，部署规模与实际成效仍不宜外推。
+论文针对长时程操作中语义事件与动作块运行在不同时间尺度的问题：一个事件可能跨越多个动作块，而系统对近期命令的响应还会随交互状态和执行节奏变化。TempoLAM 采用事件引导框架，把稳定的事件内容表示与自适应时间对齐结合，既保持跨动作块的事件意图一致，又让控制能够响应执行速度变化。该设计意在避免长任务中的语义漂移，并减少固定时序假设造成的语义与控制不协调。
 
-**为什么重要：** 该案例把具身智能评价从展会演示推进到海外工厂现场，有助于观察机器人在任务稳定性、流程适配和持续运行方面的真实工业化门槛。
+**为什么重要：** 稳定语义与可变执行节奏的解耦，有助于长时程机器人在多阶段任务中维持意图一致，降低误差和时序失配带来的控制冲突。
 
-> 来源：盖世汽车｜发布时间：2026-12-06 09:39
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-05 02:10
 
-## 5. [WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning](https://arxiv.org/abs/2612.06185v1)
+## 5. [MorphMPC: Morphology-Aware Dexterity Transfer Across Embodiments via Differentiable Contact Model Predictive Control](https://arxiv.org/abs/2612.07741v1)
 
-WAX面向跨本体机器人学习，试图让人类与多种机器人的操作经验共同服务于共享模型，同时处理动作空间和运动模式不一致的问题。论文提出对“世界—动作”表示进行落地对齐，在建立可比较运动语义的同时保留本体差异，避免把不同执行器的动作简单视为同一标签。该方向关系到异构数据能否真正合并训练，也影响跨机器人迁移时共享知识与本体特定控制之间的边界，是多本体操作基础模型需要解决的表示学习问题。
+MorphMPC 研究如何将人类操作示范迁移到不同机器人本体，以减少逐平台采集机器人专用示范的成本，并直接处理接触几何与驱动方式差异带来的困难。框架把自适应接触分配和可微接触模型预测控制组成双层优化，将形态差异显式纳入迁移过程，而不是简单重放人手的运动轨迹。该方法面向跨灵巧手及不同执行器的接触丰富型操作，为示范、接触决策与本体的联合适配提供统一建模思路。
 
-**为什么重要：** 统一而保留差异的世界—动作表示，可提高人类及异构机器人数据的复用价值，为跨本体预训练、技能迁移和共享操作基础模型奠定表示基础。
+**为什么重要：** 把形态差异和接触分配纳入可微控制，可减少跨本体技能复用对专用示范的依赖，为灵巧操作向不同硬件迁移提供方法路径。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-04 02:10
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-05 00:14
 
-## 6. [LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts](https://arxiv.org/abs/2612.06147v1)
+## 6. [AOPSI: Assisted On-Policy Self-Improvement for World Action Models](https://arxiv.org/abs/2612.07980v1)
 
-LoopEngine关注通用机器人策略部署后持续产生的混合成败轨迹，研究如何利用这些真实滚动数据递归改进策略。只模仿成功轨迹收益有限，因为它们多重复模型已经掌握的行为；失败轨迹虽能暴露能力缺口，直接训练又可能引入错误动作。论文围绕这一矛盾构建部署数据驱动的自我改进流程，将数据筛选、学习与再次部署连成循环，使评估后的真实运行成为持续学习信号，而非依赖一次性离线示范集。
+论文聚焦世界动作模型依赖昂贵且多样性有限的专家示范，以及闭环执行中的动作暴露偏差：预测动作一旦偏离专家动作，访问状态分布便会移出训练数据，继而损害后续预测。AOPSI 引入辅助式在线策略自我改进，让模型在自身执行所引发的状态分布上继续学习，同时保留辅助机制控制探索风险。其目标是缓解闭环误差累积，而非单纯增加离线示范数量，使自我改进过程受到辅助机制约束。
 
-**为什么重要：** 该方法把部署现场转化为持续数据来源，有助于通用机器人策略围绕真实失败补齐能力缺口，并为长期运行中的数据筛选和递归自我改进提供框架。
+**为什么重要：** 该思路针对离线示范分布与真实闭环状态分布的错位，有助于提升世界动作模型持续执行时的稳健性，并探索更低成本的自我改进方式。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-04 01:41
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-05 02:59
 
-## 7. [Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates](https://arxiv.org/abs/2612.06252v1)
+## 7. [Beyond Pixels: Grounding Video World Models with State-Centric Information](https://arxiv.org/abs/2612.07837v1)
 
-论文研究仿真模仿学习中的“教师—学生差距”：读取真实物体状态和接触信息的特权代码能够生成示范，但从这些数据训练出的机器人策略常明显弱于教师。作者引入编码智能体进行数据策展，让智能体围绕失败原因和训练需求改造数据生成过程，而不是单纯扩大示范数量，并探索将策略成功率推近特权代码的可行性。该思路把自动编程、失败诊断和数据闭环结合起来，为缩小教师与学生策略之间的性能差距提供新的自动化路径。
+论文讨论仅由动作与视频数据训练世界模型，进而获得可交互且物理准确的模拟环境这一目标，并指出许多先进方法直接借用文生视频模型的现成 VAE 编码器，因而继承临时形成、难以解释或控制的潜在空间。Beyond Pixels 以状态中心信息为视频世界模型提供接地，尝试让潜在表示不只承载像素重建细节，也能反映更适合动作预测、状态理解和控制的环境结构，将视觉生成与机器人可用状态联系起来。
 
-**为什么重要：** 以编码智能体诊断并改造示范数据，可减少依赖人工反复调参和盲目扩量的仿真训练流程，为低成本提升模仿策略成功率提供数据工程思路。
+**为什么重要：** 以状态信息约束视频潜在空间，可推动世界模型从逼真的画面生成走向可解释、可控制的环境建模，更直接地服务机器人决策。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-04 02:43
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-05 01:17
 
-## 8. [Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients](https://arxiv.org/abs/2612.06199v1)
+## 8. [StereoViT: Stereo Vision Transformer for Robust Robot Manipulation](https://arxiv.org/abs/2612.07985v1)
 
-Toccata研究如何把人类手物交互示范扩展为可执行的灵巧机器人数据，传统物理跟踪多依赖强化学习，计算量随数据增长，而接触处的精确仿真梯度又容易消失或爆炸，限制大规模训练。论文提出通过世界模型梯度学习通用灵巧手物跟踪策略，在保持物理可执行性的同时提高跟踪训练的可扩展性。该工作连接人类示范、接触动力学与跨规模数据学习，可为灵巧操作策略提供更稳定的动作先验和训练来源。
+论文指出，双目相机能以被动、低成本传感器为机器人提供度量几何，双目输入也已被证明可优于单目 RGB 改善操作策略，但机器人学习仍缺少广泛采用的双目特征骨干。现有领先双目模型依赖代价体、特征 warping 和迭代细化，几何需要经过多步处理才显现。StereoViT 因此探索面向机器人操作的立体视觉 Transformer，为策略提供更直接、统一的双目表征，把双目感知与操作学习放在同一骨干设计中。
 
-**为什么重要：** 可扩展的物理跟踪有望降低人类手物示范转化为机器人训练数据的成本，并为接触丰富的灵巧操作提供更稳定、可执行的动作监督。
+**为什么重要：** 统一的双目表征有望降低几何信息进入操作策略的处理复杂度，为低成本深度感知和更稳健的空间操作提供可复用视觉基础。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-04 02:17
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-05 02:59
 
-## 9. [SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning](https://arxiv.org/abs/2612.06289v1)
+## 9. [Cléo: From Robot-Use To Robot-Dev Agents](https://arxiv.org/abs/2612.07934v1)
 
-SuGA针对接触丰富操作的多任务后训练：机器人基础模型若直接混合各任务数据，精密技能可能退化，任务间正向迁移也难以兑现。作者分析跨任务梯度在后训练中的相互作用，发现迁移方向会随动作去噪噪声水平改变，说明冲突并非静态、单一层面的现象。基于此提出“外科式”梯度对齐，以更细粒度地处理有益与有害更新，为单一多任务策略的能力保持、接触技能迁移和训练稳定性提供新的优化视角。
+Cléo 区分依赖缓慢、审慎 System 2 推理的机器人使用智能体与新提出的机器人开发智能体，后者面向真实世界所需的高频响应，执行全栈机器人开发，并不要求任务专用人类示范。智能体负责搭建环境、在其中生成数据，再把开发流程延伸到可用控制系统。其核心不是让大模型逐步遥控每个动作，而是自动生成和训练能够实时运行的任务方案，将模型能力用于开发过程而非逐步在线控制。
 
-**为什么重要：** 揭示去噪噪声水平与跨任务迁移的关系，可帮助多任务后训练减少精密操作能力退化，并为统一机器人策略保留和迁移接触技能提供优化依据。
+**为什么重要：** 把大模型从实时动作遥控转向环境、数据和控制系统的自动开发，为兼顾高频执行与低示范依赖的机器人应用提供新的系统分工。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-04 02:55
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-05 02:34
 
-## 10. [SageVLA-A2: Zero-Shot Instruction Following with Unified Autoregressive Reasoning](https://arxiv.org/abs/2612.06090v1)
+## 10. [Belief-Based Geometric Policy Composition for Shared Autonomy](https://arxiv.org/abs/2612.07790v1)
 
-SageVLA-A2以统一的任意到任意自回归推理组织具身基础模型，强调数据组织方式对零样本指令跟随的影响。模型在同一自回归视觉语言骨干中，用共享词元空间表示长视觉历史、多模态具身推理和离散动作，再配轻量级流匹配解码器实现低延迟控制。其设计试图减少感知、推理与动作模块割裂，让长时观察和推理结果直接服务于动作生成，是VLA统一架构与实时执行结合的一次系统探索。
+BAGEL 面向共享自主中的意图推断与控制权分配问题，指出仅依赖目标估计选择辅助策略或决定自主权限，容易在操作者需要偏离预测运动时产生冲突辅助。该框架把对操作者意图的信念估计与几何策略组合结合，使自主帮助不再被单一目标预测锁死。其设计试图在直接人工控制和自主协助之间保持更连续的协调，适用于需要人机共同完成操作、且意图可能变化的任务。
 
-**为什么重要：** 共享词元空间与轻量动作解码把长时感知、具身推理和实时控制连成一体，为提升VLA零样本指令跟随及降低执行延迟提供架构参考。
+**为什么重要：** 该框架把意图不确定性与控制权协调纳入同一过程，有助于减少共享自主中的对抗性辅助，提升人机共同操作的连续性与适应性。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-04 01:15
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-05 00:47
 
-## 11. [DexNDF: Object-Aware Geometric Dexterous Hand Priors](https://arxiv.org/abs/2612.06306v1)
+## 11. [小鹏高阶通用人形机器人 IRON 计划2027年1月进入硬件量产阶段](https://news.google.com/rss/articles/CBMiTEFVX3lxTFA5dXpaNFVUVVRJQWhSY1pKT0NXLThmSVpDY2dVSktLb0pUc2JPUDgtSzJiYzczTUIyelNkR0t6VDVlSzN5c0FKNm0xdnE?oc=5)
 
-DexNDF面向稀疏示范下的灵巧操作先验学习，核心是建立随物体变化的机器人手构型空间表示。论文提出跨本体、物体感知的几何神经距离场，并以TorusHand在圆的乘积空间上表示转动关节；再结合本体特定嵌入、物体感知抓取池化和负采样学习共享结构。相比只拟合少量成功手势，该表示试图刻画可行构型的几何关系，为不同手型之间的抓取迁移、构型搜索与后续策略学习提供连续先验。
+小鹏披露高阶通用人形机器人 IRON 的量产时间表，预计于2027年1月进入硬件量产阶段，将产品推进从展示和研发验证进一步引向制造准备。该消息明确了硬件量产的时间目标，但公开摘要没有给出产能、良率、订单或客户交付数据。因此，目前可确认的是小鹏对 IRON 制造节点的规划，能否按期爬坡并形成稳定交付，仍需后续产线建设、生产进展与客户信息验证，不能等同于已经实现规模交付。
 
-**为什么重要：** 连续、物体感知的手部构型先验可缓解稀疏成功示范的覆盖不足，为异构灵巧手的抓取搜索、跨本体迁移和后续策略学习提供统一几何基础。
+**为什么重要：** 明确量产节点将检验人形机器人从原型展示走向制造与交付的能力，也为观察小鹏软硬件协同和供应链准备提供时间坐标。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-04 02:59
+> 来源：凤凰网科技｜发布时间：2026-12-06 21:58
 
-## 12. [中山大学开源多智能体具身智能后训练成果](https://news.google.com/rss/articles/CBMijAFBVV95cUxNRmJ2ZG5BNEpVbW5VV1VQMVRPT0JZQ3cyMWRPaUhpZTVQQzUxYWRRemdkRl9aeGdPUUxxczBYUHdQbWl2VlcwWHlZaVpaM0c0ZS0wSHVKaXNObmloNVlLYkc1b0tjQ3Y2bmhCeTN2OFZ0NlN4UFV1TXhQdVNyVENiSWtQc05FUmdRTDliNA?oc=5)
+## 12. [三星考虑为人形机器人搭载全固态电池](https://news.google.com/rss/articles/CBMiXEFVX3lxTE5pZ1RrcWRldFdqWFFyZVM1R2JrN0ZIc2lOaUY3LWtNRlB4Z3pTM01maDBKU25YLVJXUUN6aDVINHUxZWxnQTREVTlHUlNNeEtxMDRKZnJEc1RrMEps?oc=5)
 
-搜狐报道，中山大学开源一项面向多智能体具身智能的后训练成果，将研究重点从单次预训练或单智能体能力扩展到多智能体策略的后续优化。对于需要协同感知、任务分配与交互决策的机器人系统，开源后训练工具有助于降低复现、比较和进一步开发的门槛。候选信息尚未列出项目名称、代码地址、模型规模和基准结果，因此相关“世界首个”等表述只能视为报道方说法，尚不足以判断其技术领先幅度和实际性能。
+韩民族日报报道，三星正在考虑为人形机器人搭载全固态电池，相关布局也使韩中下一代电池竞争延伸到机器人领域。若全固态路线进入机器人验证，将同时关联整机能源系统、结构设计与产品规划，而不只是单一电芯替换。不过，现有摘要仅披露拟采用方向，没有给出样机、量产时间或性能指标，因此目前仍属于产品规划与供应链信号，尚不能据此判断机器人续航、安全性或部署成本的实际改善幅度。
 
-**为什么重要：** 多智能体后训练工具若可复现，将为机器人协同感知、任务分配和交互决策提供共同实验基础，也有助于统一比较不同优化方法的实际收益。
+**为什么重要：** 下一代电池若进入人形机器人验证，将把能源系统纳入整机竞争，但其对续航、安全和量产的真实影响仍需样机与指标验证。
 
-> 来源：Sohu｜发布时间：2026-12-06 08:19
+> 来源：韩民族日报｜发布时间：2026-12-07 16:51
 
-## 13. [Embotech总结宝马四座工厂百万次自动车辆转运经验，系统可用率超99.5%](https://roboticsandautomationnews.com/2026/12/06/embotech-reveals-lessons-learned-from-one-million-automated-vehicle-movements-at-bmw-factories/108124)
+## 13. [Physical AI 在美国建筑工地投入应用，报道称现场作业加快](https://news.google.com/rss/articles/CBMingFBVV95cUxPVWFHSUhqcnNLR0ZNX3h1LXNrX29aWjkySGdyN2VRZTZ2Mlc5TF9fSGRZWlpXa0hWSTk2S0pDY2xaZFVCTUFaOFNmYm1ycGk3WTZrNHlhX0RBNHJLYmxYUUdQWEZuZG9hSUF5QTVmS0FReGtLdnpHRE5aSUZQZmVNNGxPaWVLaHJxSm5ZcS1JenJXTVJYbHFMeHlUQ3NnZw?oc=5)
 
-Embotech披露，其技术已在宝马集团四座工厂完成逾100万次自动车辆转运，进入系列生产运营超过两年半，日均处理约3500次车辆移动，系统可用率超过99.5%。为支撑高频运行，公司建立自动监控、错误分类与恢复系统，持续检查基础设施激光雷达并自动重新标定，软件更新也先经仿真和小范围生产车辆测试。首个50万次耗时15个月，第二个50万次仅用7个月，下一步拟扩展至宝马美国斯帕坦堡工厂。
+Seoul Economic Daily 的现场报道聚焦 Physical AI 在美国建筑工地的应用，称相关技术正在加快现场作业，显示智能技术开始进入真实施工流程。与单纯展示机器人动作不同，该线索关注技术在工地环境中的实际使用，但现有摘要未列出使用企业、机器人类型、具体工序、效率数据或客户名称。因此，目前只能确认报道涉及美国建筑工地应用，不能进一步确认部署规模、自动化程度，也不能量化其对施工效率和经济收益的贡献。
 
-**为什么重要：** 百万次、跨工厂且高可用率的长期运行数据，展示了自主移动系统从演示走向生产的工程门槛，也为机器人可靠性、运维和软件迭代提供参照。
+**为什么重要：** 建筑工地的非结构化环境可检验 Physical AI 的真实适应能力，但在缺少工序与效率数据时，其工程价值和规模化前景仍待核实。
 
-> 来源：Robotics & Automation News｜发布时间：2026-12-06 09:35
+> 来源：Seoul Economic Daily｜发布时间：2026-12-07 14:11
 
-## 14. [Agility Robotics CEO将亮相CES 2027，新一代Digit人形机器人同场展示](https://roboticsandautomationnews.com/2026/12/06/agility-robotics-ceo-peggy-johnson-to-keynote-ces-2027-as-robotics-takes-center-stage/108140)
+## 14. [2.05米全尺寸双足人形机器人“鸿鹄贰号”发布](https://news.google.com/rss/articles/CBMiTEFVX3lxTFA0UkktV1pFSEcwUGx3UVZDSnVyWGNaSllQREUxM3JReVAtakVnaFA1NEFnczNwQnk2VHVERFJNeXY4U3NjNVRyTEw5THA?oc=5)
 
-Agility Robotics首席执行官Peggy Johnson将于2027年1月7日在CES 2027技术领袖晚宴发表演讲，讨论人形机器人商业化、劳动力融合及物理AI对全球供应链的影响。公司还将展示最新一代Digit人形机器人，该系列此前于CES 2026亮相。展会于1月6日至9日在拉斯维加斯举行，新增5万平方英尺机器人及零部件展区，并新设由Boston Dynamics、NVIDIA和西门子等参与的机器人工作组。
+“鸿鹄贰号”全尺寸双足人形机器人正式发布，报道给出的身高为2.05米，并称其为目前全球最高的全尺寸双足人形机器人。超大尺寸会对整机结构、驱动和平衡控制提出更高要求，但现有摘要没有披露自由度、负载、行走能力、研发主体或应用计划。当前最明确的信息仍是产品发布与尺寸纪录，尚不能仅凭身高判断其运动性能、操作能力或产业化成熟度，相关工程能力需要后续演示与参数验证。
 
-**为什么重要：** 人形机器人企业进入CES核心议程并扩大专属展示空间，反映产业关注点正转向商业化、用工协同和供应链落地，也利于跨企业技术与安全讨论。
+**为什么重要：** 全尺寸双足平台放大结构、驱动与平衡控制挑战，其发布拓展了人形机器人形态探索，但实际能力仍取决于可验证的运动与操作表现。
+
+> 来源：凤凰网科技｜发布时间：2026-12-07 10:07
+
+## 15. [Agility Robotics CEO 将在 CES 2027 发表主题演讲，新一代 Digit 同场亮相](https://roboticsandautomationnews.com/2026/12/06/agility-robotics-ceo-peggy-johnson-to-keynote-ces-2027-as-robotics-takes-center-stage/108140)
+
+Agility Robotics CEO Peggy Johnson 将于1月7日在 CES 2027 技术领袖晚宴发表主题演讲，讨论人形机器人商业化、劳动力融合及 Physical AI 对全球供应链的影响。公司还将展示继2026年首次参展后推出的最新一代 Digit 人形机器人。展会于1月6日至9日在拉斯维加斯举行，新增5万平方英尺机器人与零部件展区，并设12万平方英尺企业 AI 展区。
+
+**为什么重要：** 头部人形机器人企业登上 CES 核心议程并展示新一代产品，反映机器人与 Physical AI 正加速进入制造、物流和供应链的产业讨论。
 
 > 来源：Robotics & Automation News｜发布时间：2026-12-06 10:13
 
-## 15. [Generative Bionics CEO：人形机器人任务能力不等于与人共处安全](https://roboticsandautomationnews.com/2026/12/06/interview-with-generative-bionics-ceo-a-machine-that-is-clever-on-average-is-not-the-same-as-a-machine-that-is-safe-in-the-worst-case/108147)
-
-Generative Bionics首席执行官Daniele Pucci强调，人形机器人任务能力不等于与人共处的安全性；现阶段只能在受控、有监督的场景逐步提升自主性，跨工作场所的无围栏运行尚未得到验证。其Gene.01平台结合分布式触觉皮肤与独立安全关键控制系统，可检测力、压力、接触和温度；公司计划2027年第一季度与Fincantieri在运营船厂测试，商业发布预计为2028至2030年。与此同时，2026年人形机器人出货量预计超过5万台，针对性国际安全标准却仍在制定。
-
-**为什么重要：** 这一观点把评价重点从平均任务成功率扩展到罕见失效和紧急断电等最坏情况，为共域作业人形机器人的触觉感知、独立控制和安全验证提出要求。
-
-> 来源：Robotics & Automation News｜发布时间：2026-12-06 10:50
-
 ---
 
-生成时间：2026-12-06T17:00:22+08:00
+生成时间：2026-12-07T18:00:58+08:00
 
 本日报由自动化系统辅助整理，重要信息请以原始来源为准。
