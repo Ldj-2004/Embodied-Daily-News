@@ -1,127 +1,127 @@
-# 具身智能日报｜2026-12-10
+# 具身智能日报｜2026-12-12
 
-## 1. [Steer-S1: Scaling World-Action Models via Steerability Pretraining](https://arxiv.org/abs/2612.15277v1)
+## 1. [Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation](https://arxiv.org/abs/2612.17206v1)
 
-论文聚焦机器人操作中任务级推理与精确、高效动作执行的衔接，指出视觉语言模型虽具备较强的任务理解和长时程推理能力，直接用于机器人控制却成本较高。研究提出Steer-S1，以“可引导性预训练”扩展世界—动作模型，探索让世界建模与动作执行形成可扩展结合的训练路径。现有摘要未披露模型规模、实验平台、基线或定量提升，因此尚不能判断其效率与控制精度的实际收益。
+该论文面向语言引导的无人机导航，研究如何把自然语言指令、三维运动及其造成的视觉变化联系起来。作者指出，视觉语言动作模型与世界动作模型往往将空间结构隐含在内部表示中，因而提出面向细粒度无人机导航的几何预测型VLA，尝试让视角变化与动作决策建立更明确的几何关联。
 
-**为什么重要：** 该工作把长时程推理、世界建模与低成本动作执行纳入同一扩展框架，为VLA操作模型的训练效率与部署方式提供新方向。
+**为什么重要：** 把几何预测引入无人机VLA，有助于补足语言指令、视角变化与三维运动之间的空间联系，为精细导航提供新的建模思路。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-10 00:40
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 01:59
 
-## 2. [WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction](https://arxiv.org/abs/2612.15307v1)
+## 2. [Real-Time VLAs with World Model Foresight](https://arxiv.org/abs/2612.17132v1)
 
-论文研究如何把真实世界观测或用户指令转化为可持续存在的交互世界，认为系统需围绕同一个不断演化的状态，统一空间结构、物理因果、连续编辑和实时照片级合成。研究提出WorldScape 3.0，将其定位为以现实为依据的智能体式世界模型，面向开放式交互而非一次性场景生成。现有摘要未说明模型架构、支持的编辑操作、运行硬件及定量结果，实时性与物理一致性仍待实验细节验证。
+该论文关注视觉语言动作策略推理延迟过高、难以支撑实时机器人控制的问题。现有异步动作分块方法可将VLA推理与机器人执行重叠，但每个新动作块仍依据开始规划时的状态生成，执行期间的环境变化难以及时反映；研究据此探索利用世界模型的前瞻能力改善实时VLA控制。
 
-**为什么重要：** 持续状态、物理因果与可编辑合成的统一，关系到机器人能否在可交互世界模型中开展长时程规划、训练和策略评估。
+**为什么重要：** 该研究直击大模型推理与机器人连续执行之间的时序矛盾，为降低状态陈旧对控制的影响、推动VLA实时部署提供方向。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-10 01:04
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 01:13
 
-## 3. [RoboExam: A Shared-Task Benchmark for Robotic Components and Systems](https://arxiv.org/abs/2612.15228v1)
+## 3. [DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models](https://arxiv.org/abs/2612.17024v1)
 
-论文指出，机器人智能体正把视觉语言推理、动作结果预测和机器人控制整合进交互控制闭环，但视觉语言模型、动作条件世界模型与机器人策略需要可共同比较的评估方式。RoboExam被设计为面向机器人组件与系统的共享任务基准，以共享任务组织不同组件和系统层面的测试。现有摘要尚未列出任务数量、场景与数据来源及评分指标，也未给出不同模型在该基准上的对比结果。
+该论文研究如何在保持机器人操作任务性能的同时提升VLA模型的安全性。作者指出，现有运行时安全过滤器通常通过几何约束限制行为，安全能力与任务策略相互分离；DoS-VLA因此采用蒸馏思路，将经过优化的安全策略融入视觉语言动作模型，使安全决策成为模型能力的一部分。
 
-**为什么重要：** 统一评价组件与完整系统，有助于定位VLM、世界模型和控制策略各自的短板，减少机器人研究中不可复现、难横向比较的结果。
+**为什么重要：** 将优化后的安全策略蒸馏进VLA，可减少安全完全依赖外部过滤器的局限，为兼顾操作成功率与约束遵循提供新路径。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-10 00:17
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 00:15
 
-## 4. [Efficient Real-World RL Post-Training in OOD Environments](https://arxiv.org/abs/2612.15351v1)
+## 4. [Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations](https://arxiv.org/abs/2612.17334v1)
 
-论文关注预训练机器人策略在任务设置变化后的失效问题，尤其指出视觉语言动作模型经监督微调后，在接触丰富任务中仍可能表现不佳。研究把真实世界强化学习用于分布外环境中的高效后训练，以预训练策略为起点提升其对新任务设置的适应能力。现有摘要未披露具体算法、样本或时间预算、实验任务及相对基线结果，因此其样本效率、安全约束和跨环境泛化收益仍无法量化。
+该论文面向灵巧手数据采集，关注运动捕捉手套和DexUMI式外骨骼提供的运动学示范。此类数据比机器人遥操作示范更易、更快收集，却只记录可观察到的手部运动，没有直接给出机器人应执行的动作；研究因此探索生成式动作合成，从运动学示范中推断可用于机器人的动作。
 
-**为什么重要：** 若能在真实分布外环境中以较低成本完成后训练，将直接缓解VLA部署后重新采集数据和反复监督微调的适应难题。
+**为什么重要：** 若能把低成本手部运动记录转化为机器人动作，将拓宽灵巧操作数据来源，降低遥操作采集负担并加快技能学习。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-10 01:36
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 02:59
 
-## 5. [Soft Aerial Grasping with GP-Corrected Constant-Curvature Whole Body Planning](https://arxiv.org/abs/2612.15255v1)
+## 5. [Weight Space Misfolding](https://arxiv.org/abs/2612.17230v1)
 
-论文研究软体连续臂与空中平台结合后的抓取规划问题。软体连续臂的固有柔顺性适合对定位误差容忍度要求较高的操作，但集成到空中平台后会带来显著的控制和规划挑战；研究据此提出高斯过程校正的恒曲率全身规划方法，用于柔性空中抓取的全身运动规划。现有摘要未给出高斯过程校正对象、实验平台、抓取目标与成功率，实际抗误差能力和控制效果仍需结合全文判断。
+该论文讨论通过直接修改神经网络权重来改变模型知识、行为与对齐的权重空间编辑。研究进一步聚焦由模型介导的权重空间操纵，即权重空间编程或权重内注入，并以“Weight Space Misfolding”概括相关现象，审视这类直接改写参数的机制及其可能带来的问题。
 
-**为什么重要：** 该方法把软体手臂建模、误差校正与空中全身规划结合，为无人机执行贴近、柔顺抓取和非结构化环境操作提供技术路径。
+**为什么重要：** 权重级编辑关系模型行为与对齐的可控性，辨析其异常机制可为具身基础模型的安全更新和可靠部署提供警示。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-10 00:31
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 02:13
 
-## 6. [GeoAuto: Output-Level Geometry Supervision for Driving VLAs](https://arxiv.org/abs/2612.15210v1)
+## 6. [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172v1)
 
-论文指出，驾驶视觉语言动作模型虽能把视觉语言模型的世界知识带入端到端自动驾驶，但其预训练侧重二维图文对齐，难以编码充分的度量三维结构。GeoAuto提出输出层几何监督，针对驾驶VLA的输出补充几何约束，以回应现有方法在三维结构学习上的不足。现有摘要未说明监督信号的构造、是否需要额外标注、训练开销，以及在感知、规划或控制指标上的具体结果。
+该论文提出PyRUA-Coder 1.0，目标是构建兼顾实时执行与开放世界泛化的机器人使用智能体。作者认为，这两项要求看似相互竞争，而显式推理的必要性与文本式动作表示存在内在联系；研究从这一观察出发，重新思考动作表达和推理方式，以缓解开放环境任务中的执行速度压力。
 
-**为什么重要：** 输出层几何监督为VLA补齐度量空间知识提供了直接切入点，其思路也可启发机器人策略融合三维约束与端到端动作学习。
+**为什么重要：** 该工作把实时性与开放世界泛化放在同一智能体框架中讨论，为机器人调用工具、执行多样任务时的表示设计提供启发。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-10 00:01
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 01:37
 
-## 7. [RobotArena$\infty$ 360: Open-World Robot Evaluation with Simulation-Native Agentic Scoring](https://arxiv.org/abs/2612.15479v1)
+## 7. [From My Robot to Yours: Turning Local Experience into Transferable Robot Skills](https://arxiv.org/abs/2612.17072v1)
 
-论文将机器人策略的大规模评估视为关键瓶颈：真实世界测试成本高且难以复现，仿真基准又需要大量环境工程和人工设计的任务评估器。研究提出RobotArena∞ 360，以仿真原生的智能体评分开展开放世界机器人评测，目标是降低逐环境、逐任务构建评价机制的负担。现有摘要未披露环境规模、任务覆盖、评分智能体构成，以及其评分与真人评价或真实机器人表现的一致性。
+该论文关注开发者在机器人任务实现和调试中积累的本地经验，并研究如何把这些经验迁移为可复用技能。面对新本体、相机或场景，常见学习方法通常需要补充数据并重新训练模型权重；该工作尝试降低这一依赖，使经验能够跨硬件、观察条件和环境变化进行转移。
 
-**为什么重要：** 仿真原生自动评分若能可靠对应真实表现，将显著扩大策略回归测试和开放世界比较规模，加速具身模型迭代与筛选。
+**为什么重要：** 让调试经验跨本体和场景复用，有望减少重复采数与训练成本，提升机器人技能交付和系统迭代效率。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-10 02:55
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 00:48
 
-## 8. [银河通用2026生态大会发布全尺寸双足人形机器人](https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTFhSMFNVd3R3N281Z2I2aURlWGsyQnVDYnAtbk1pOFZDQ2lvVG5IeS1PVE5Td0hBVTczVEpRLVRMQ0l6QTNPVFE5VGpEUFdSRk1MT0lycE0wV3ZkcndsUk1WekZscktzeUF2N0hVVGdMT1dlWTdGWklCcnp1Y2cwQTVydjNUcmFO?oc=5)
+## 8. [优必选进入中东首只人形机器人ETF前十大成份股，机器人ETF天弘标的指数翻红](https://news.google.com/rss/articles/CBMiWEFVX3lxTE9Nd19PUFA1WkxoNWpKU1hGanVyMm1Na3ZlS283Rnc3Z2lkMGJFZGIySU5icWNfWkdrTUVlVVJYSUdmWTUyUVhWenFOOWZhRTBObjhqbnpqNFI?oc=5)
 
-银河通用在2026生态大会上发布全尺寸双足人形机器人，这是当前报道能够确认的核心进展。新产品选择在公司生态大会亮相，被纳入银河通用这一阶段对外展示的产品布局，但现有材料未提供机器人名称、身高负载、自由度、运动或操作能力。报道同样没有披露售价、量产时间和应用场景，后续评估仍需以官方参数及真实任务演示为依据。
+优必选被列入中东首只人形机器人ETF的前十大成份股，成为相关指数配置中的人形机器人企业代表。与此同时，机器人ETF天弘（159770）的标的指数拉升翻红，该基金获得近2000万份申购，申购规模在深市同标的产品中位居第一。
 
-**为什么重要：** 全尺寸双足产品为人形机器人产业增加新的观察对象，其研究价值仍取决于后续公开的运动控制、操作能力与制造细节。
+**为什么重要：** 相关指数与资金配置变化反映资本市场对人形机器人产业的持续关注，也为观察优必选等企业的行业权重提供窗口。
 
-> 来源：Sohu｜发布时间：2026-12-10 17:23
+> 来源：Jiemian.com｜发布时间：2026-12-11 13:39
 
-## 9. [银河通用在2026生态大会发布全尺寸双足人形机器人](https://news.google.com/rss/articles/CBMiakFVX3lxTE8tT0NWdGVsMHZYUEZXRnhySGl4N24tZnVKdzhJaDE5emp3eGlJR1pqSkRRYVRKZ0c4Q1QtdVZWWW5ZVlctMDcxTFlMa21Ta0hIX2JITE5EcVpPZ2ZycF9jNDZRNl81QTJsMkE?oc=5)
+## 9. [亚马逊机器人工程师：物理AI的瓶颈常在执行器，机器人首先是物理系统](https://roboticsandautomationnews.com/2026/12/10/interview-with-amazon-robotics-engineer-a-robot-is-a-physical-system-first/108453)
 
-据雷峰网报道，银河通用在2026生态大会发布了一款全尺寸双足人形机器人，发布场合和产品形态均已明确。该消息将双足人形机器人列为本届生态大会的重要发布内容，但原始摘要未包含设备名称、技术参数、演示任务或软硬件配置。现阶段也无法据此确认其量产节奏、目标行业及商业化安排，不能仅凭“全尺寸双足”推断实际作业水平。
+亚马逊机器人硬件开发工程师、IEEE高级会员Santosh Yadav表示，物理AI在工厂落地的瓶颈常出现在执行器而非模型，齿轮、皮带等部件的惯量、刚度、摩擦与回差都会影响重复执行。他还指出，电缆磨损、电气噪声及温湿度、粉尘和振动变化会限制速度与正常运行时间，实验室20℃调好的设备到夏季35℃厂房可能表现不同，因此硬件与控制系统必须协同设计。
 
-**为什么重要：** 该发布反映国内厂商继续推进全尺寸双足形态，但能否形成产业影响，还需验证全身控制、灵巧操作、可靠性与成本。
+**为什么重要：** 这一工程视角提醒行业，通用机器人落地不仅依赖基础模型，还取决于机电可靠性、环境适应性与长期稳定运行能力。
 
-> 来源：雷峰网｜发布时间：2026-12-10 17:23
+> 来源：Robotics & Automation News｜发布时间：2026-12-11 06:31
 
-## 10. [英伟达发布Reflex 2：扩展至全系RTX GPU，首发支持《The Finals》](https://www.theverge.com/news/1052753/nvidia-reflex-2-release-date-the-finals)
+## 10. [DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering](https://arxiv.org/abs/2612.17331v1)
 
-英伟达在首次公布近两年后正式推出Reflex 2，首发仅支持《The Finals》，并扩展到所有RTX GPU及RTX Spark设备；原版Reflex已覆盖逾200款游戏。新技术以Frame Warp根据最新鼠标或手柄输入更新相机位置，在画面输出前扭曲已渲染帧，并利用既往帧的相机、颜色和深度数据填补空洞。RTX 5070搭配锐龙7 9800X3D的测试中，延迟由未开启时的50毫秒降至13毫秒，总体减少74%，但暂不支持帧生成。
+该论文提出DexReach，面向任务驱动的多指操作，研究GPU加速的全身抓取、接触感知运动生成与在线安全过滤。目标位姿处的接触需维持规定任务 wrench，并满足摩擦锥和作用力边界，同时处理无碰撞接近、路径点运输、容器放置等连续要求，将抓取可行性与全身运动安全结合考虑。
 
-**为什么重要：** 虽然首发面向游戏，其根据最新输入重投影画面的低延迟思路，可为遥操作、仿真交互和机器人视觉显示的实时性设计提供参考。
+**为什么重要：** 把任务力学约束、全身运动生成和在线安全过滤统一起来，可推动多指机器人从单纯抵达目标走向可靠完成操作任务。
 
-> 来源：The Verge｜发布时间：2026-12-10 18:00
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 02:59
 
-## 11. [小米18在中国发布，沿用18 Pro双2亿像素相机配置](https://www.theverge.com/tech/1053560/xiaomi-18-launch-china-cameras-specs-price)
+## 11. [CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids](https://arxiv.org/abs/2612.17317v1)
 
-小米18已在中国上市，与18 Pro、18 Pro Max和18 Fold组成系列，起售价5499元，国际发布尚未确认。该机保留Pro系列的2亿像素主摄和2亿像素长焦，主摄为f/1.67光圈、1/1.28英寸传感器，长焦传感器为1/1.56英寸，同时取消后置副屏。它还配备6.4英寸120Hz OLED屏、骁龙8 Elite Gen 6和7250mAh电池，但不提供Pro机型的隐私显示功能。
+该论文提出CanonMimic，以规范化接口探索对未见过人形机器人的零样本全身运动跟踪。全身运动跟踪是人形机器人运动技能与控制的基础，但硬件快速多样化使现有跟踪器仍需针对每台机器人训练；该研究希望用单一策略跨不同本体泛化，减少逐机适配需求。
 
-**为什么重要：** 其大底双高像素相机与高算力移动平台展示了感知硬件集成趋势，可为机器人视觉模组和端侧感知设计提供消费电子参照。
+**为什么重要：** 跨本体零样本跟踪可降低新型人形机器人控制策略的训练成本，为动作技能快速移植和硬件规模化应用提供基础。
 
-> 来源：The Verge｜发布时间：2026-12-10 21:48
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 02:57
 
-## 12. [Hyperhands发布F1无销钉仿生灵巧手，拥有37个自由度](https://roboticsandautomationnews.com/2026/12/09/hyperhands-unveils-worlds-first-pin-free-bionic-dexterous-robotic-hand/107744)
+## 12. [What Can My Robot Do? Revealing Policy Modes through Guided Diffusion for Shared Autonomy](https://arxiv.org/abs/2612.17166v1)
 
-专注于灵巧操作的Hyperhands在迪拜GITEX Global 2026完成国际首秀，展示腱驱动仿生灵巧手F1。F1拥有37个自由度，其中19个为主动控制自由度，并采用公司称为全球首创的无销钉仿生架构和柔性关节，目标是在类人灵活性与工业耐用性之间取得平衡。公司还展出L1轻量灵巧手、遥操作系统和模块化手部组件，并以机械设计、触觉感知、运动控制和AI操作算法的一体化推进海外商业化。
+该论文研究共享自主中的双向信息沟通。基于扩散策略的共享自主允许操作者通过运动引导表达操作意图，但既有范式中信息只从操作者流向机器人系统；研究提出借助引导扩散揭示策略模式，让机器人能够展示自身可执行的行为选择，帮助操作者理解“我的机器人能做什么”。
 
-**为什么重要：** 高自由度、无销钉柔性关节与触觉控制一体化直接指向精细操作的末端执行器瓶颈，也关系到真实交互数据采集和产业化。
+**为什么重要：** 让机器人向操作者展示可行策略模式，可补足共享自主的单向沟通缺陷，改善人机意图协调与操作可预测性。
 
-> 来源：Robotics & Automation News｜发布时间：2026-12-10 01:09
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 01:32
 
-## 13. [Coherence Can Mislead: Lifting Evidence for Event-Based Tiny Object Segmentation](https://arxiv.org/abs/2612.15279v1)
+## 13. [银河通用发布具身智能全栈进展，王鹤预判2028年迎行业“ChatGPT时刻”](https://news.google.com/rss/articles/CBMiYEFVX3lxTE43aGR2ZjR2WnhTWXNVNHpaQTBfMVNjQ3R5QUh4NHM2TW1qclphV2tEYkpsZV8yRzZGU25ZOS1rR3V6V0JUTDJCN044QkZic0dJeG45Rmh0V2pUVVJRbUpZbQ?oc=5)
 
-论文聚焦事件相机条件下的微小目标分割，指出现有方法通常依赖事件在空间和时间上的相干模式，将目标与背景区分开来。然而，受事件生成机制影响，仅以相干性作为线索在部分情况下并不可靠；研究以“相干性可能误导”为出发点，探索提升事件证据利用的分割方法。现有摘要未说明不可靠线索出现的具体条件、模型结构、数据集及精度结果，方法适用范围仍需实验细节支撑。
+银河通用发布具身智能全栈进展，集中展示公司在相关技术与系统层面的最新布局。创始人王鹤同时给出行业判断，预计具身智能将在2028年迎来类似“ChatGPT时刻”的关键节点；现有材料未披露各项技术细节及评测数据，核心信息为全栈进展发布与这一时间预判。
 
-**为什么重要：** 揭示时空相干线索的失效风险，有助于提升复杂运动场景下微小目标感知的可靠性，为无人机与机器人事件视觉提供依据。
+**为什么重要：** 头部企业的全栈布局与时间表判断，为观察具身智能技术整合、产业投入及规模化落地预期提供了参考。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-10 00:44
+> 来源：证券之星｜发布时间：2026-12-11 10:50
 
-## 14. [DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation](https://arxiv.org/abs/2612.15364v1)
+## 14. [Noble Machines开放Moby工业人形机器人预订，计划2027年二季度交付](https://roboticsandautomationnews.com/2026/12/10/noble-machines-opens-pre-orders-for-moby-industrial-humanoid-robot/108438)
 
-论文关注检索增强生成的文档供应链安全：RAG虽能把大语言模型锚定到领域知识库，却也引入严重的安全漏洞。既有安全研究往往评估相对孤立的环节，DP-RAG则提出双数据库文档供应链投毒设定，用于考察文档知识进入检索生成流程时的复合风险。现有摘要未给出两个数据库的组织方式、攻击成功率、防御方案或受影响系统范围，尚不能据此推断实际攻击门槛与普遍危害。
+美国Noble Machines发布下一代Moby通用工业机器人并开放早期预订，计划2027年第二季度向客户发货，面向建筑、物流和制造业的物料搬运等任务，可在室内外工作并通过示范学习新任务。公司采用分层开放的全栈平台，提供全身控制、学习技能和任务编排接口；新增投资方包括松下、理光相关基金及清水等，融资金额未披露，并将于CES 2027展示新机。
 
-**为什么重要：** 当RAG用于机器人知识与任务系统时，双库投毒研究提醒具身智能体重视知识来源、检索链路和行动前的安全验证。
+**为什么重要：** 开放接口与2027年交付计划体现通用工业机器人从演示走向商业部署的尝试，也强调客户对数据、技能和流程的掌控。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-10 01:44
+> 来源：Robotics & Automation News｜发布时间：2026-12-11 05:23
 
-## 15. [A Benchmark for Zero-Shot Temporal Action Detection with Multimodal Large Language Models](https://arxiv.org/abs/2612.15254v1)
+## 15. [Microsoft Agent Framework介绍Freehand：探索由模型自主管理上下文](https://news.google.com/rss/articles/CBMic0FVX3lxTE5BcndfSlY1ZDZ5bXFWbjdJTGNpOEJBUzlNMGRLS0h5eDA5SFI1U2V6LXQzcUFJMlZmd01tRmF6WlRPTExDZl80SnJYSkpITmVrM3h1eFNqNHVIemZCemhCYnBMdkhzeHlzdDNLY3dlSWhxYlU?oc=5)
 
-论文面向具身学习中的未剪辑视频标注，指出这一过程既需要准确的时间定位，也需要忠实描述细粒度交互的语义。通用多模态大语言模型虽具备视频内容概括能力，但零样本条件下能否完成时序动作检测仍需系统检验；研究因此提出相应基准，评估其定位动作片段的能力。现有摘要未披露数据规模、视频来源、动作类别、语义描述评价方式及具体模型表现，基准覆盖范围仍待明确。
+Microsoft Dev Blogs发布Freehand相关文章，以“如果模型管理自己的上下文会怎样”为核心问题，将其置于Microsoft Agent Framework下讨论。现有材料仅明确这一探索主题，未给出具体实现流程、基准结果或适用任务，因此可确认的重点是模型自主管理上下文的设想，而非已验证的性能结论。
 
-**为什么重要：** 该基准可检验多模态大模型自动切分和理解交互视频的能力，关系到具身训练数据标注效率、时序精度与语义质量。
+**为什么重要：** 模型自主管理上下文关乎智能体的信息保留与任务执行方式，可为机器人长期交互和工具调用框架设计提供参考。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-10 00:31
+> 来源：Microsoft Dev Blogs｜发布时间：2026-12-11 05:07
 
 ---
 
-生成时间：2026-12-10T23:30:36+08:00
+生成时间：2026-12-12T00:44:35+08:00
 
 本日报由自动化系统辅助整理，重要信息请以原始来源为准。
