@@ -1,127 +1,127 @@
-# 具身智能日报｜2026-12-12
+# 具身智能日报｜2026-12-13
 
-## 1. [Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation](https://arxiv.org/abs/2612.17206v1)
+## 1. [Real-Time VLAs with World Model Foresight](https://arxiv.org/abs/2612.17132v1)
 
-该研究面向语言引导的无人机导航，关注如何把自然语言指令、三维运动及其视觉后果连接起来。论文指出，视觉—语言—动作模型与世界动作模型通常将空间结构隐式处理，难以充分支撑细粒度导航；因此提出几何预测式VLA，通过“视角变换—行动重思”的思路引入几何预测，使动作决策与导航观察建立更明确的空间联系。
+现有异步动作分块虽能让VLA推理与机器人执行重叠，却仍依据开始推理时的过期视觉观测规划下一段动作，高频控制中容易出现观测与执行错位。WM4VLA引入世界模型前瞻，在当前动作块执行期间预测状态变化，为后续动作块生成提供更及时的上下文。该框架重点补偿异步范式的信息失配，而非单纯压缩模型；现有材料未给出具体时延、成功率或机器人平台数据。
 
-**为什么重要：** 该工作把几何预测引入无人机VLA，为提升语言导航的空间理解、视角变化适应与细粒度控制能力提供了新的研究路径。
-
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 01:59
-
-## 2. [Real-Time VLAs with World Model Foresight](https://arxiv.org/abs/2612.17132v1)
-
-论文聚焦视觉—语言—动作策略推理延迟高、难以满足机器人实时控制的问题。现有异步动作分块方法可将VLA推理与机器人执行重叠，但每个新动作块仍依据开始规划时的状态生成，执行期间的环境变化难以及时反映。研究提出引入世界模型前瞻的实时VLA路线，希望利用预测信息弥补异步规划与当前状态之间的脱节，兼顾推理效率和动作响应。
-
-**为什么重要：** 世界模型前瞻有望缓解异步VLA的状态滞后，对高频机器人控制、动态环境响应及大模型策略实机部署具有直接工程价值。
+**为什么重要：** 世界模型前瞻直接针对实时VLA部署中的观测陈旧问题，有望在高频操作与移动控制中提升动作连续性，同时保留异步推理带来的吞吐优势。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 01:13
 
+## 2. [Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation](https://arxiv.org/abs/2612.17206v1)
+
+语言引导无人机导航不仅要理解指令，还要处理三维相对运动以及动作引发的视角和视觉变化。WarpGeo-VLA将几何基础模型的空间知识与VLA的视觉—指令先验结合，通过几何预测和视角变形，显式连接当前观察、执行动作与后续视图。该统一建模路径面向需要精确相对运动和视角变化的细粒度UAV导航，避免空间结构仅隐含在通用表征中；入选摘要未披露基准提升或实飞配置。
+
+**为什么重要：** 把可预测的几何后果纳入VLA，有助于缩小图像到动作映射与三维空间推理之间的差距，为无人机精细导航及更广泛的视点相关操作提供思路。
+
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 01:59
+
 ## 3. [DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models](https://arxiv.org/abs/2612.17024v1)
 
-该研究关注VLA机器人操作中安全约束与任务性能难以兼顾的问题。论文指出，现有运行时安全过滤器通常执行几何约束，这类外部约束虽能介入动作，却未必能覆盖更广泛的安全策略。DoS-VLA因此采用蒸馏思路，将经过优化的安全策略融入视觉—语言—动作模型，使安全能力成为策略本身的一部分，而不是仅依赖执行阶段的外部拦截，目标是在保障安全的同时维持操作任务表现。
+现有VLA安全过滤通常在动作外部限制其对原策略的偏离，原动作一旦受阻，系统未必知道如何在满足约束的同时继续推进任务。DoS-VLA将经过优化的安全策略蒸馏进视觉语言动作模型，使安全约束与任务推进在策略内部协同学习，而非依赖运行时模块与主策略各自修正。研究目标是在保留VLA操作能力的同时改善受阻后的行为引导；当前材料未列出蒸馏成本、风险下降幅度或实验平台。
 
-**为什么重要：** 将优化安全策略蒸馏进VLA，有助于减少外部过滤与任务策略的冲突，为灵巧操作和人机共存场景提供更内生的安全保障。
+**为什么重要：** 将安全策略内化到VLA，可减少外部过滤器与任务策略相互掣肘的问题，为机器人操作在接近人类、障碍物或受限空间时提供更一致的行为依据。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 00:15
 
 ## 4. [Generative Action Synthesis: Inferring Robot Actions from Kinematic Demonstrations](https://arxiv.org/abs/2612.17334v1)
 
-论文面向灵巧手操作的数据采集与动作恢复问题。动捕手套和DexUMI式外骨骼采集的运动学示范，比机器人遥操作示范更容易、快速获得，但其只记录可观察的手部运动，并不直接包含机器人可执行动作。研究提出生成式动作合成，从这类运动学示范推断机器人动作，尝试把低成本采集的手部示范转化为可用于灵巧机器人学习的数据，弥合观测运动与控制指令之间的差距。
+动捕手套和DexUMI式外骨骼能较低成本采集灵巧手运动学演示，但记录通常只有手部运动，缺少机器人真正执行所需的关节命令，接触施力时这一缺口尤其关键。论文提出生成式动作合成，从运动学演示推断机器人动作，尝试把人手或外骨骼示教转化为可执行控制信息。该方向旨在扩大灵巧操作数据来源、减少对机器人遥操作示教的依赖；现有摘要未说明推断精度、力控效果及适配的手部本体。
 
-**为什么重要：** 若能把低成本运动学示范转化为机器人动作数据，将降低灵巧手示教门槛，并扩充跨采集方式的操作训练数据来源与多样性。
+**为什么重要：** 若运动学示教能可靠转成执行动作，低成本人手演示便可进入机器人训练流程，缓解灵巧操作数据昂贵、跨本体采集困难与接触任务监督不足。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 02:59
 
-## 5. [优必选跻身中东首只人形机器人ETF前十，中国核心资产权重居首](https://news.google.com/rss/articles/CBMijAFBVV95cUxPei1LcXVyTUc5bXBqbmxmZDh0aXhucVZvd3JiV0RWYlBhSkM0Ynp1U1I4V1E3eDdTelpRYm1qTklOWk9nQ2xSUkZMUF9XNEtpY1cwM3F3QzFtR20tTkpRWFA4eVJwZE9waHlwejFoN0gtV29IRFdpS3RBNFlSWXNweDRrcGI2WTVGbWV3Nw?oc=5)
+## 5. [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172v1)
 
-优必选进入中东首只人形机器人ETF的前十大成份股，并在该指数的中国核心资产中占据最高权重。这一消息将中国人形机器人企业与中东市场的主题投资工具直接联系起来，体现其被纳入相关资产配置视野。现有信息主要聚焦指数权重和成份股排名，未披露ETF名称、具体权重、上市地点及资金规模，因而更适合作为资本市场关注度变化的信号，而非企业经营业绩的直接证明。
+开放世界机器人智能体既需要任务泛化，也不能让显式推理拖慢实时执行。PyRUA-Coder 1.0从动作表示入手，指出文本动作与显式推理之间的耦合，并采用可执行代码表达机器人行为；相比孤立的末端执行器动作，代码可承载更完整的任务过程。该工作探索代码生成、执行与开放环境适应的统一路径，为减少长链显式推理等待提供思路，但输入材料未给出实时频率、任务成功率或支持的机器人接口。
 
-**为什么重要：** ETF成份与权重变化反映资本市场对中国人形机器人资产的定价和关注，有助于观察产业融资预期与国际化传播。
-
-> 来源：Sohu｜发布时间：2026-12-12 10:48
-
-## 6. [Weight Space Misfolding](https://arxiv.org/abs/2612.17230v1)
-
-论文研究直接修改神经网络权重的权重空间编辑，这类方法可改变模型知识、行为与对齐。研究进一步关注由模型介导的权重空间操控，即权重空间编程或权重内注入，并以“权重空间误折叠”概括其研究主题，考察直接操控内部参数所带来的新问题。现有摘要突出了这类编辑对模型内部机制的介入，为理解其作用方式、能力边界与潜在风险提供讨论框架。
-
-**为什么重要：** 随着模型被用于机器人策略，权重级编辑可能影响行为与对齐，该研究提醒业界审视内部参数修改带来的可靠性与安全问题。
-
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 02:13
-
-## 7. [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172v1)
-
-论文关注机器人使用智能体如何同时满足实时执行与开放世界泛化这两项看似竞争的目标。作者认为，显式推理的需求与基于文本的动作表示存在内在联系，并据此提出PyRUA-Coder 1.0，探索实时开放世界机器人使用智能体的新路径。研究从动作表示这一基础环节重新审视二者矛盾，尝试在保留开放世界适应能力的同时降低实时执行负担，为机器人智能体的系统设计提供不同切入角度。
-
-**为什么重要：** 该研究把实时性瓶颈与动作表示联系起来，为开放世界机器人智能体兼顾泛化、推理开销和在线执行提供了新的设计视角。
+**为什么重要：** 以可执行代码统一推理产物与机器人行为，可能改善开放世界智能体的响应速度和过程可检查性，也为复用软件工具链组织长程任务提供接口。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 01:37
 
-## 8. [From My Robot to Yours: Turning Local Experience into Transferable Robot Skills](https://arxiv.org/abs/2612.17072v1)
+## 6. [From My Robot to Yours: Turning Local Experience into Transferable Robot Skills](https://arxiv.org/abs/2612.17072v1)
 
-论文研究如何把开发者在机器人任务实现和调试中积累的本地经验迁移到新本体、相机或场景。作者指出，常见学习方法通常需要采集新数据并重新训练模型权重，迁移成本较高。该工作提出将本地经验转化为可迁移机器人技能，使经验不只服务于原机器人，而可面向“我的机器人到你的机器人”进行复用，重点探索减少对新数据和再训练依赖的技能转移方式。
+开发者在一台机器人上实现和调试任务时会积累大量经验，但跨本体、相机或场景迁移通常仍需补充数据并重新训练。该研究让编程智能体把本地经验蒸馏为显式、可检查的任务技能，再由另一智能体适配到不同机器人，而非直接搬运模型权重。其重点是把隐性调试过程变成可复用知识，降低逐台采数和更新模型的需求；现有摘要未披露技能表示形式、适配成功率或测试的机器人数量。
 
-**为什么重要：** 降低新本体、相机和场景下的数据与再训练需求，可加快机器人技能部署，并提升开发者调试经验在多平台间的复用价值。
+**为什么重要：** 可检查的显式技能为跨机器人复用工程经验提供轻量载体，若能稳定适配不同本体，将减少重复采数训练，并便于开发者审计和修改迁移过程。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 00:48
 
-## 9. [DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering](https://arxiv.org/abs/2612.17331v1)
+## 7. [DexReach: GPU-Accelerated, Task-Driven Whole-Body Grasp and Contact-Aware Motion Generation with Online Safety Filtering](https://arxiv.org/abs/2612.17331v1)
 
-DexReach面向任务驱动的多指操作，研究生成全身抓取与接触感知运动，并配置GPU加速和在线安全过滤。其目标不仅是到达抓取姿态，还要让接触在摩擦锥和努力约束内维持规定任务力旋量，同时覆盖无碰撞获取、路径点搬运、容器放置等环节。该框架把接触可行性、全身运动生成与运行中安全检查结合，服务于复杂抓取及后续操作流程。
+多指任务驱动操作不仅要到达目标，还需在最终姿态满足任务力旋量、摩擦锥和关节力矩约束，并覆盖抓取、运输、放置、释放与撤离全过程。DexReach以GPU加速生成全身抓取和接触感知运动，并加入在线安全过滤，避免仅检查浮动手部负载、却在机械臂逆运动学后失效。研究把接触可行性与无碰撞运动纳入同一规划链条，面向多指机械臂系统；输入材料未给出求解速度或实验成功率。
 
-**为什么重要：** 把任务级接触约束、全身运动与在线安全过滤统一起来，可推动多指机器人从单次抓取走向搬运、放置等连续安全操作。
+**为什么重要：** 将任务接触约束、全身运动与在线安全检查联动，可减少规划在逆运动学或执行阶段才失效的情况，推动多指操作从姿态到达走向完整任务闭环。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 02:59
 
-## 10. [CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids](https://arxiv.org/abs/2612.17317v1)
+## 8. [TouchMeter: Grounding Robotic Reward Models in Physical Interaction Events](https://arxiv.org/abs/2612.17163v1)
 
-全身运动跟踪是人形机器人运动技能与控制的基础，但硬件形态快速多样化，使现有跟踪器仍需针对每台机器人训练。CanonMimic提出规范化接口，以单一策略支持对未见过人形机器人的零样本运动跟踪，试图通过统一接口处理不同本体。该研究的核心是跨本体泛化，而非为新型号重复建立专用控制器，从而降低人形机器人运动技能迁移的训练与适配负担。
+机器人奖励模型可为强化学习、轨迹排序、演示筛选和失败检测提供密集反馈，但许多视觉语言奖励模型只使用粗粒度时间段或终局标签，难以监督中间物理交互。TouchMeter将奖励建模落到真实接触与交互事件上，使进度估计不只依赖外观变化，试图补足视觉结果与真实物理过程之间的监督缺口。该方法面向更可解释的操作过程反馈，并服务策略训练和离线数据质量控制；现有材料未列出事件标注方式及评测提升。
 
-**为什么重要：** 零样本跨本体跟踪可减少每台人形机器人的专属训练成本，为硬件快速迭代下的技能复用和统一控制接口提供重要支撑。
+**为什么重要：** 以接触事件锚定奖励，可降低视觉相似却物理失败轨迹造成的误判，为强化学习、失败检测和演示筛选提供更贴近执行过程的监督信号。
+
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 01:31
+
+## 9. [CanonMimic: A Canonical Interface for Zero-Shot Motion Tracking on Unseen Humanoids](https://arxiv.org/abs/2612.17317v1)
+
+人形机器人硬件形态快速分化，而现有全身运动跟踪器往往需要针对每台机器人单独训练。CanonMimic提出规范化接口，让单一策略吸收不同形态的运动跟踪经验，并以零样本方式迁移到训练时未见的人形机器人。研究重点是跨形态泛化，而非继续增加单机跟踪精度，目标是让新型号更快获得基础运动技能、降低逐机训练成本；入选摘要未提供跟踪误差、测试形态数量或动作类型。
+
+**为什么重要：** 规范化接口把运动跟踪从逐机训练推向跨形态复用，若零样本迁移可靠，可缩短新型人形机器人的控制适配周期并降低动作数据与调参成本。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 02:57
 
-## 11. [What Can My Robot Do? Revealing Policy Modes through Guided Diffusion for Shared Autonomy](https://arxiv.org/abs/2612.17166v1)
+## 10. [What Can My Robot Do? Revealing Policy Modes through Guided Diffusion for Shared Autonomy](https://arxiv.org/abs/2612.17166v1)
 
-共享自主中的扩散策略可让操作者通过运动引导表达操作意图，但既有范式主要是操作者向机器人单向传递信息。该研究反向关注“我的机器人能做什么”，利用引导式扩散揭示策略模式，让机器人策略具备的能力与可行动方向向操作者显现。其目标是在保留人类意图引导的同时补充机器人到人的信息反馈，为共享自主中的双向沟通与协同决策提供基础。
+在基于扩散策略的共享自主操作中，操作者通常通过运动引导表达意图，信息却只从人流向机器人，无效转向或把机器人引出训练分布的风险难以及时察觉。该研究反转部分信息流，利用引导扩散揭示策略内部的可行动作模式，让系统把自身能力与可行选择反馈给操作者。其目标是形成双向协同，而非要求人盲目修正机器人；当前材料未说明反馈界面、引导方式及用户实验结果。
 
-**为什么重要：** 让策略主动向操作者展示可行能力，有助于减少人机意图与机器人能力之间的错配，提升共享自主操作的透明度与协同效率。
+**为什么重要：** 让机器人显式展示策略可支持的动作模式，可把共享自主从单向纠偏变为双向协商，帮助操作者避开分布外指令并提高人机意图沟通效率。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 01:32
 
-## 12. [优必选入列中东首只人形机器人ETF前十，机器人ETF天弘标的指数翻红](https://news.google.com/rss/articles/CBMiWEFVX3lxTE9Nd19PUFA1WkxoNWpKU1hGanVyMm1Na3ZlS283Rnc3Z2lkMGJFZGIySU5icWNfWkdrTUVlVVJYSUdmWTUyUVhWenFOOWZhRTBObjhqbnpqNFI?oc=5)
+## 11. [优必选新人形机器人演示模拟救援：单膝跪地搭人梯并抬担架](https://news.google.com/rss/articles/CBMiWEFVX3lxTE5sR3FEb3I3M3VOZ1JYSUc0Y0VUVFVQM3pRVElwYnhVSmVRV2tQTS1kZ0F2WEtSdXE4X3c4N2MtUk94NmVGd0NzdVJGVXdlZTFmRHczSkN4ZEE?oc=5)
 
-优必选进入中东首只人形机器人ETF前十大成份股；与此同时，机器人ETF天弘（159770）的标的指数拉升翻红，申购接近2000万份，在深市同标的产品中位列第一。两条信息分别涉及海外主题指数中的中国人形机器人资产，以及境内机器人ETF的交易与申购表现。现有摘要未给出优必选具体权重、ETF行情区间和申购对应日期，不能据此推断公司订单、营收或技术进展。
+优必选展示全新人形机器人的模拟救援能力，演示包括单膝跪地搭建人梯和抬担架等动作，将全身平衡、支撑姿态与协作配合放入救援情境检验。相比行走或舞蹈展示，这些动作更强调躯干、下肢与负载之间的协调，以及支撑姿态下的稳定控制。报道内容以模拟场景为主，未披露机器人型号、负载重量、动作成功率或自主程度，因此不能等同于真实灾害环境部署，但呈现了任务化全身控制的展示方向。
 
-**为什么重要：** 相关成份股与申购数据提供了观察人形机器人资本热度的窗口，但产业判断仍需与订单、交付和盈利等经营指标区分。
+**为什么重要：** 跪地支撑、人梯与担架搬运把救援需求转化为全身接触和负重协调问题，可检验人形机器人能否从展示性运动走向任务导向的平衡与协作控制。
 
-> 来源：Jiemian.com｜发布时间：2026-12-11 13:39
+> 来源：驱动之家｜发布时间：2026-12-13 16:46
 
-## 13. [物理AI规模化背后的隐性数据难题](https://news.google.com/rss/articles/CBMihwFBVV95cUxQejZvMTVweERlaV9TQm5KemJ2TTU2RkREU0k0OXAySWdjOWxnTVFGaG0weVZjdW5oOXNVXzdpUHpvQ1MxbTVrZ0ZEbEtlcG4zTjcyVXIzSzlQcndVT2RiT2ZqZEpUNGhVMUVjdWNsSkptZWtDS0FtZXh2ZGRTTHdPNnlpNkY1R1U?oc=5)
+## 12. [它石智航称AWE3.5具身大模型持续释放泛化能力，定位通用智能基座](https://news.google.com/rss/articles/CBMiWEFVX3lxTFBsZWpQbGJaY2pVS2pOQ3QwZmlISnUwN3Rmay1IbG1kMEEzR0xWRFpLYldRQm5wMW5XM29UZ3BpT3d5WXE3T3M4b1d4Z2Z4Qll4eVJPVHVSaXk?oc=5)
 
-The Robot Report指出，机器人行业正面临“数据很多却难以支撑规模化”的隐性数据问题，物理AI基础设施需要随行业扩张而升级。相关播客第274期邀请LatentWorlds AI联合创始人兼CTO Alejandro Daniel Noel，讨论机器人集群数据的采集、同步检索、调试与训练复现，并将策略CI/CD和边云采集纳入部署后端，强调数据层对规模化落地的支撑。
+它石智航披露AWE3.5具身大模型持续释放泛化能力，并将模型定位为可通用泛化、可信赖、可规模化的智能基座。此次进展的核心看点是同一具身模型能否复用操作能力，而非为每个场景单独堆叠策略；报道重点仍停留在模型能力释放，未列出完整基准结果、机器人本体配置或客户部署细节。其开放任务表现、失败恢复、跨场景稳定性及真实环境验证，将决定这次模型升级的实际研究与产业价值。
 
-**为什么重要：** 该讨论把行业焦点从模型规模延伸到数据闭环与部署后端，提示机器人企业同步建设可复现、可调试的数据基础设施能力。
+**为什么重要：** 同一具身模型的跨场景复用关系到通用操作能否规模化，但在缺少公开基准与部署细节时，仍需以开放任务和真实场景表现检验其泛化主张。
 
-> 来源：The Robot Report｜发布时间：2026-12-12 06:39
+> 来源：证券时报｜发布时间：2026-12-13 13:22
 
-## 14. [LatentWorlds以DataCore构建物理AI机器人数据基础设施](https://www.therobotreport.com/the-hidden-data-problem-holding-back-physical-ai)
+## 13. [Comau借euroFMX与GRAIL项目推进电池制造和厂内物流工业AI](https://roboticsandautomationnews.com/2026/12/12/comau-advances-industrial-ai-in-battery-manufacturing-and-intralogistics/108623)
 
-The Robot Report第274期播客对话LatentWorlds AI联合创始人兼CTO Alejandro Daniel Noel，聚焦物理AI规模化背后的数据基础设施。LatentWorlds面向机器人部署后端推出DataCore，覆盖机器人策略CI/CD、边缘到云端采集、同步检索，以及用于调试和训练的可复现数据集。Noel曾在苏黎世Google Cloud工作三年半，参与的产品已部署于全球数百万辆汽车，目前负责公司的机器学习工程与云基础设施开发。
+Comau通过欧洲研究项目euroFMX和GRAIL，把工业AI用于电池制造与厂内物流，并提供专业知识和验证设施。euroFMX试点将分析、优化电池电芯母排的激光焊接，以工业过程数据训练和验证自主AI智能体，同时覆盖追溯、循环经济与供应链流程；GRAIL则参与欧洲通用机器人基础模型研究，聚焦柔性厂内物流、自主配料和机器人操作。测试包括抓取未见物体及在动态环境安全导航，Comau将提供验证实验室，目标是在真实工况下验证并加快技术采用。
 
-**为什么重要：** 策略CI/CD、边云同步与可复现数据集直接影响机器人迭代和故障追溯，是物理AI从试点走向大规模机队运营的基础能力。
+**为什么重要：** 两个项目把生成式AI、基础模型与焊接和物流现场验证结合，有助于检验机器人自主性在真实工业约束下的可靠性，而非停留在概念演示。
 
-> 来源：The Robot Report｜发布时间：2026-12-12 06:37
+> 来源：Robotics & Automation News｜发布时间：2026-12-12 21:00
 
-## 15. [Helm.ai推出Open Box物理AI软件平台](https://news.google.com/rss/articles/CBMisgFBVV95cUxQTnNqUkZ4N1laNFNBTWpxdTl4TVdzeUpZLWNBN05CR0t1TGloZm1OYkU2RlcxQ2NYRDE2aXRzcU9tQUs0Z0xJbmVjQ2R2elJzX0dTYzl5SHhfaUZQZ2Y5UUpkazZ4VlY3Zm05RG81Vmk4WjVwTlVBbHEyaDNNakJiOVRKVW51bGdIOExraFk5OGstd1hkNmczZ0w0OWZibU5TV1VReUhYVkFIR20tOGJlZHBn?oc=5)
+## 14. [The Verge：SpaceX与特斯拉合并设想为何告吹](https://news.google.com/rss/articles/CBMihgFBVV95cUxOUDZleGgtX3daTjR4NFdLME5pbWU2LVhZMmRsdXZ2c19Scm1qQWRUUnhHRzBmeld0SnJEUV9hd1N2X3BlZnZyRS1zb1V6a0thU0J5SjBubV96R3RLWWhEQUxKOVljWF9WVFBCMFozMEJFQkZYTnlicXQyb3ItSHVaQ0htaURnQQ?oc=5)
 
-Helm.ai宣布推出Open Box物理AI软件平台，将新产品明确指向物理AI应用。现有资料只确认平台名称、发布主体和所属方向，尚未披露其功能模块、适配的机器人或车辆类型、开放接口、部署方式、客户及性能数据，因此不能进一步判断它覆盖感知、训练还是控制环节。此次发布表明Helm.ai正在以独立软件平台形式布局物理AI，但实际开放程度与商用进展仍待官方技术资料说明。
+The Verge以《SpaceX与特斯拉合并为何告吹》为题，讨论两家公司合并设想未能推进的原因；但当前入选材料只有标题，未提供谈判时间、交易条款、涉及人物、双方回应或消息来源。能够确认的内容仅限于这篇报道关注SpaceX与特斯拉的公司层面安排，无法据此梳理合并方案如何变化，也不能判断其对机器人、自动驾驶或研发资源协同的影响，相关细节仍需以报道正文和企业正式披露为准。
 
-**为什么重要：** 新平台反映物理AI竞争正延伸至软件工具链，但其产业价值仍取决于开放接口、真实机器人适配和部署效果等后续证据。
+**为什么重要：** 公司层面合并与资源安排可能影响机器人和自动驾驶研发协同，但当前材料信息不足，不能据此推断具身智能项目或产业合作的实际变化。
 
-> 来源：Robotics & Automation News｜发布时间：2026-12-12 02:01
+> 来源：The Verge｜发布时间：2026-12-12 23:00
+
+## 15. [Aseon Labs研发机器人补给站，为自动驾驶出租车提供充电、清洁与检查](https://roboticsandautomationnews.com/2026/12/12/interview-with-aseon-labs-engineer-robotic-pit-stops-for-robotaxis/108604)
+
+Aseon Labs正研发面向自动驾驶出租车队的机器人补给站，以机械臂、可更换工具、视觉和力反馈完成充电、清洁与检查，并适配不同车型配置。公司计划把服务舱设在车辆五分钟可达范围内，将每日三次保障造成的往返空驶由约三小时压至三十分钟，为每车每天释放约二点五小时运营时间。其门洛帕克实验室已有演示舱，计划2027年首次推出；上述收益仍为公司测算，尚无商业车队独立运营结果。
+
+**为什么重要：** 把高频车辆保障前移到需求附近，可减少robotaxi空驶并提升可用时长，也为机械臂在非标车辆、力控接触和持续现场运维中的应用提出明确场景。
+
+> 来源：Robotics & Automation News｜发布时间：2026-12-12 19:16
 
 ---
 
-生成时间：2026-12-12T23:43:11+08:00
+生成时间：2026-12-13T22:37:22+08:00
 
 本日报由自动化系统辅助整理，重要信息请以原始来源为准。
