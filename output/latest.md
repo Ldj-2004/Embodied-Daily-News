@@ -1,127 +1,127 @@
-# 具身智能日报｜2026-12-14
+# 具身智能日报｜2026-12-16
 
-## 1. [PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](https://arxiv.org/abs/2612.19034v1)
+## 1. [沃尔沃在根特工厂引入AEON人形机器人，目标2027年上线](https://news.google.com/rss/articles/CBMiV0FVX3lxTE5WWFVMX1F3dTc2TGhwbjJwcE1hMTBqSVF2aXQ4dFhmYXJhMmxEbFA2Y2dFbWR1SGxad2F3NDhKazFhMnZsTjg5VkNVUTRMbm1mc3NRVTZtaw?oc=5)
 
-PLAMI面向长时程机器人操作，针对视觉—语言—动作模型执行动作高效、却难以持续推理和从失败中恢复的问题展开研究。论文同时指出，通用智能体具备互补的推理与适应能力，但将其直接用于机器人控制仍面临衔接挑战，因此尝试把两类能力纳入更高效的操作智能体框架。其目标是在长任务中兼顾动作执行、进程推理与异常恢复，而非只优化单步控制。
+沃尔沃汽车已在比利时根特工厂引入人形机器人AEON，用于推进生产流程转型，相关报道同时提出到2027年进入生产线应用的目标。现阶段公开信息未披露部署数量、承担工序或运行指标，因此更适合将其视为整车工厂中的实际部署与验证，而非大规模替代人工。客户现场与后续生产目标，为观察人形机器人制造落地提供了具体节点。
 
-**为什么重要：** 该工作直指长时程操作中执行效率与高层推理脱节的问题，为构建能纠错、能持续完成任务的机器人智能体提供思路。
+**为什么重要：** 该部署把评估重点从样机展示推向真实整车工厂，有助于检验人形机器人的工序适配、可靠性与生产导入成本。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-12 02:59
+> 来源：헤럴드경제｜发布时间：2026-12-15 15:55
 
-## 2. [EmbodiChain: Generative Simulation and Model Learning for Physical AI](https://arxiv.org/abs/2612.18550v1)
+## 2. [SERES发布物理AI品牌AIROB，并在超级工厂部署人形机器人](https://news.google.com/rss/articles/CBMi2AFBVV95cUxPakNWb3ZrV1RERk41RlFGVEp1SllJTHJPX094eUNMV2RCaDF0ZExhZHZaSE8zcTZnek1acmhVMTVPYkEtWUx2RDFHcER6alVZZFNLdzNzR2x6dVIwa1RmSEtsdkF4dG5kT1hsSFVtVDd3LV92blBqUVF2NmZnSVpPNG90SV9TMDctQW1XNlk5NjlpSkdZSEFBM2h6VVlrQzh4TVV5d0p6V3pjZGFKSUVOSW9Wc2ZCZDVvb0p4bU9fYlN2dkJfQjdrdTE4U2ZaRGtxaU40Z2ppSWM?oc=5)
 
-EmbodiChain围绕物理AI的生成式仿真与模型学习展开，关注让系统同时理解物理世界如何演化，以及具身智能体如何在其中行动。论文认为，规模化这些能力需要多样且具有物理依据的经验，还需要支持预测等功能的计算模型。该研究因此把经验生成、世界动态建模与智能体行动学习放在同一问题框架下，探索面向物理AI的统一训练基础；输入摘要未给出系统模块、数据规模或具体实验结果。
+SERES发布物理人工智能品牌AIROB，并宣布在超级工厂部署人形机器人，将品牌建设与工厂场景中的应用推进放在同一消息中。现有材料仅确认品牌名称、部署动作和超级工厂场景，未给出机器人型号、数量、具体工序、自主能力或运行指标。因而该进展应理解为制造场景布局的公开信号，尚不能据此判断部署规模、生产增益或商业化成熟度。
 
-**为什么重要：** 生成式仿真若与模型学习形成闭环，可扩充物理一致的具身经验，并为预测、行动和策略评估提供统一基础，降低真实采集压力。
+**为什么重要：** 车企把人形机器人与超级工厂结合，为具身智能提供了潜在真实工位，也提示后续应关注任务指标与持续运行证据。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 22:13
+> 来源：Gasgoo｜发布时间：2026-12-15 15:03
 
-## 3. [A Generalist via Latent Actions for Real-World Robot Manipulation](https://arxiv.org/abs/2612.18079v1)
+## 3. [Collective Robot Learning through Shared Motor Experience](https://arxiv.org/abs/2612.22644v1)
 
-该论文研究借助潜在动作构建真实世界机器人操作通用模型，目标是让机器人能够在多样环境中可靠地辅助人类并代为完成任务。研究以视觉—语言—动作模型在通用操作上已展现的潜力为基础，将潜在动作作为连接操作知识与动作学习的关键方向，重点讨论从通用表征走向可执行操作的问题。输入摘要未披露模型结构、训练数据规模或实验结果，因此可确认的核心进展是这一通用操作学习路线及其真实应用定位。
+论文面向通用VLA策略持续部署后的数据闭环：策略rollout与新增演示具有复用价值，但多视角视频可能泄露隐私，集中传输和存储也会抬高成本。作者提出通过共享运动经验开展集体机器人学习，并指出联邦学习虽能避免集中原始数据，参数平均却未必适合这类经验复用。该框架同时处理跨环境学习、隐私保护与经验共享，候选摘要未提供实验指标。
 
-**为什么重要：** 潜在动作路线关系到跨环境操作知识能否统一复用，为通用VLA减少对特定动作空间的依赖、推动真实机器人泛化提供研究方向。
+**为什么重要：** 它为多机器人规模化部署探索低隐私风险的经验复用路径，可能缓解通用操作策略依赖集中数据回传的工程瓶颈。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 15:18
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-15 00:37
 
-## 4. [Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot](https://arxiv.org/abs/2612.18668v1)
+## 4. [LG工业机器人VLA软件获UL 3115认证，评估覆盖开发与运行流程](https://roboticsandautomationnews.com/2026/12/15/lg-receives-ul-3115-safety-certification-for-robot-ai-software/108740)
 
-Thinker-RSI是一种面向人形机器人的自我改进智能体框架，研究认为自主人形机器人除了多样运动技能，还必须具备推理、协调以及从经验中改进的能力。该框架将高层能力与机器人技能执行纳入统一的智能体系统，并以自我改进为核心组织任务经验，服务于更自主的人形机器人。现有摘要仅展示其统一高层能力的设计起点，未提供硬件平台、任务数量、技能范围或性能提升等数据。
+LG Electronics面向工业机器人的视觉—语言—动作软件获得UL Solutions颁发的UL 3115认证；LG称，经其核对并由UL确认，这是该应用方向首个此类AI软件认证。评估覆盖软件及开发、运行流程，考察训练数据管理、模型开发和运行监督，证据包括其田纳西工厂初步机器人试验结果。认证不涉及机器人硬件本身，也不代表对所有采用该软件的机器人或安装场景的普遍批准。
 
-**为什么重要：** 该框架把人形机器人的技能、推理与经验改进放到同一系统层，有助于研究持续自主学习能力，而不只是增加孤立动作技能。
+**为什么重要：** 该认证把机器人VLA评估从任务性能扩展到数据、开发与运行治理，为工业部署的安全审查和全生命周期监测提供参照。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 23:17
+> 来源：Robotics & Automation News｜发布时间：2026-12-16 02:11
 
-## 5. [Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces](https://arxiv.org/abs/2612.18627v1)
+## 5. [AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots](https://arxiv.org/abs/2612.22959v1)
 
-Lento 1.0面向实时通用机器人使用智能体，提出以最小完备接口降低控制延迟。论文指出，基于大型专有视觉语言模型的机器人使用智能体虽比专用视觉运动策略更具泛化性，却受远程API、冗长思维链代码等因素拖累，难以满足实时控制要求。该工作因此聚焦接口精简与执行效率，在保留通用任务能力的目标下重新组织模型与机器人之间的交互；输入摘要未列出速度提升、硬件配置或任务评测结果。
+Agentic机器人通常由大语言模型借助工具感知场景，再调用分析式控制原语操作机械臂，冻结的VLA也可作为其中一个原语。此类系统较部分端到端策略更稳健，但每一步调用大模型会造成高成本与低速度。AtomHarness以原子级驾驭为目标优化执行效率，重点不是再训练通用策略，而是在保留工具化系统优势的同时，减少昂贵的逐步推理开销。
 
-**为什么重要：** 实时性是通用智能体进入闭环机器人控制的关键门槛，最小完备接口为降低推理与通信开销提供了新的系统级设计思路。
+**为什么重要：** 该研究直击智能体机器人推理延迟与调用成本，有助于在可组合控制架构中提升实时性，推动复杂操作从演示走向持续执行。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 22:56
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-15 02:59
 
-## 6. [Imagine Beyond, Plan the Next: Future-Context Planning with Latent World Models](https://arxiv.org/abs/2612.18243v1)
+## 6. [PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation](https://arxiv.org/abs/2612.22936v1)
 
-该论文提出基于潜在世界模型的未来上下文规划，核心思路是先想象更远未来，再决定下一步行动。研究针对长时程视觉规划中的两类矛盾：更长的动作条件轨迹会累积模型误差，而在较短时域内又难以匹配遥远目标。工作利用紧凑表征空间预测动作后果，并将远期目标信息与下一步规划联系起来，旨在减少短视决策，同时避免单纯延长预测轨迹带来的误差。摘要未提供具体基准成绩。
+PRIORA面向由多模态大模型驱动的机器人智能体：上层模型能推理任务并生成控制程序，却难以用自然语言或代码明确描述复杂物理交互；动作基础模型可从交互数据学习行为，又可能不擅长复杂任务推理与失败恢复。论文将多模态推理与学习得到的动作先验结合，目标是让通用机器人操作兼具任务层理解和接触行为层能力，连接智能体规划与操作基础模型。
 
-**为什么重要：** 未来上下文规划尝试同时缓解误差累积与目标短视，对依赖世界模型完成长时程导航和操作的机器人具有直接方法价值。
+**为什么重要：** 它为通用操作系统补上了任务推理与接触技能之间的接口，有望改善复杂物理交互中的执行能力与失败恢复。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 17:47
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-15 02:57
 
-## 7. [RPGNav: Reference-Route Progress Guidance for Online Topological Vision-Language Navigation](https://arxiv.org/abs/2612.18229v1)
+## 7. [Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy](https://arxiv.org/abs/2612.22942v1)
 
-RPGNav面向在线拓扑视觉—语言导航，引入参考路线进度引导，以补充逐步专家动作监督。该导航设定依靠结构化空间记忆支持长时程规划，但既有训练主要关注每一步是否模仿专家动作，虽能学习导航决策，却难以直接表达沿参考路线推进的整体进度。论文据此把路线进度作为额外规划依据，服务在线拓扑地图上的持续导航与目标推进，重点改善局部动作监督与长程任务目标之间的衔接。摘要未披露数据集和成功率。
+Track Action Model将预训练的视频扩散三维点跟踪器改造成可泛化操作策略。系统从单帧RGB-D观测和指令出发，预测锚定初始场景的稠密三维运动，再由动作头读取任务相关点的运动潜变量，输出完整机器人位姿序列与夹爪命令。其核心并非生成供观看的未来视频，而是把点跟踪中的场景运动表示直接转化为可执行动作，为三维感知预训练与操作控制提供新的复用路径。
 
-**为什么重要：** 将路线进度纳入在线拓扑导航监督，有助于把局部决策与全局长程目标连接起来，为空间记忆和持续规划提供更明确的训练信号。
+**为什么重要：** 该复用路径把三维感知预训练与操作控制直接衔接，为减少专用策略训练、提升跨场景运动泛化提供了新思路。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 17:36
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-15 02:58
 
-## 8. [Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation](https://arxiv.org/abs/2612.19032v1)
+## 8. [Don't Retrain, Re-Frame: Kinematic Re-Anchoring as a Geometric Interface for Spatial Generalization of Frozen VLAs](https://arxiv.org/abs/2612.22954v1)
 
-Visual Thought Action Model研究如何将视频基础模型落地为可泛化的机器人操作能力，以利用其中可迁移的操作知识，降低对昂贵机器人示范数据的依赖。论文指出，强大的通用视频模型虽然能够理解和遵循视觉指令，但这种能力并不会自动转化为有效的闭环机器人控制。该工作因此围绕视频模型与动作执行之间的接地问题展开，尝试把视觉理解转化为可持续反馈、可执行的操作过程，面向跨任务泛化而非单一演示复现。摘要未给出实验数据。
+论文针对双系统机器人中的空间泛化断层：慢速规划器判断操作对象与目标位置，快速VLA负责具体执行，但少量演示微调的策略常在物体离开演示位置后失效。作者提出运动学重锚定，以坐标系作为几何接口，在不重新训练冻结低层策略的情况下重述空间目标。该方法明确区分任务规划与技能执行，尝试用接口几何弥补VLA的位置敏感性，而非继续采集数据或更新模型。
 
-**为什么重要：** 把视频基础模型的视觉知识接入闭环控制，有望扩大机器人操作数据来源，并为低成本迁移和跨场景泛化提供新的技术路径。
+**为什么重要：** 不重训即可重述空间目标的接口思路，可降低VLA跨工位部署的数据与维护成本，并强化任务规划和技能执行的模块化。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-12 02:59
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-15 02:59
 
-## 9. [Action-Conditioned Video World Model as a Generalist Robotic Data Platform](https://arxiv.org/abs/2612.18985v1)
+## 9. [Spotlight-WAM: Interaction Grounding for Few-Shot Robot Manipulation](https://arxiv.org/abs/2612.22905v1)
 
-该研究构建Echo-RoboWorld机器人数据平台，将动作条件视频世界模型适配到头戴相机视角，用于通用机器人数据生成与学习。论文强调，逼真的机器人视频本身并不能告诉学习者当时下发了哪些动作，也无法说明任务成功是否经过验证，因此仅依赖视觉真实感不足以形成可靠训练数据。平台以动作条件建模补足视频与控制及任务结果之间的联系，探索把世界模型转化为服务多种机器人学习需求的数据基础设施。输入摘要未提供数据规模或验证指标。
+世界—动作模型联合预测机器人动作与未来视觉观测，但适配新本体或新任务通常需要昂贵演示。作者在LIBERO每任务仅一条演示的设置下发现，视频预训练WAM接近30%的失败源于作用在错误物体或错误位置，由此提出Spotlight-WAM强化交互落地。论文将少样本操作失败具体归因于对象与位置对齐，而非笼统归因于动力学建模，为改进交互表示提供了清晰切入点。
 
-**为什么重要：** 动作标签与成功验证是机器人学习数据可信度的关键，该平台探索用世界模型补足这些信息，有助于提高合成数据的可训练性。
+**为什么重要：** 这一失败归因把少样本操作改进聚焦到交互对象和空间位置，有助于世界动作模型更有效地利用视频预训练知识。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-12 02:42
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-15 02:49
 
-## 10. [$Σ$-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration](https://arxiv.org/abs/2612.18396v1)
+## 10. [ScaleMore: Scaling Object Motion Representations for Robotic Manipulation](https://arxiv.org/abs/2612.22658v1)
 
-$Σ$-0面向人形机器人灵巧全身操作，提出从任意来源示范中学习的方向。现有示范可来自不同全身控制器下的遥操作、可穿戴人体动捕以及公开在线数据集，但既有接口会把每段示范与其采集或控制方式绑定，限制跨来源复用。该研究试图解除这种绑定，让人形机器人能够统一利用异构示范学习全身协调与灵巧操作，为多源经验转化为可执行技能提供路径。摘要未披露模型结构、示范规模及评测结果。
+ScaleMore指出，世界动作模型容易把容量耗费在合成冗余像素上，却未充分建模物体物理动态。为此，该方法把重点从像素生成转向时空、以物体为中心的运动生成，并提出与机器人本体无关的时空运动表示，用于提取物体动态。该思路直接连接世界模型、物体运动表示与机器人操作，有望减少外观生成对控制学习的干扰，但候选摘要尚未给出具体基准或性能提升幅度。
 
-**为什么重要：** 解除示范与采集接口的绑定可显著扩大人形机器人可用经验来源，对全身操作数据复用、技能迁移和规模化训练具有价值。
+**为什么重要：** 以物体动态替代冗余外观生成作为学习重点，可能降低跨本体迁移障碍，让操作世界模型更直接服务控制学习与泛化。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-11 20:01
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-15 00:44
 
-## 11. [中信证券：OpenAI新模型落地机器人场景，物理AI供应链进入配置窗口](https://news.google.com/rss/articles/CBMidkFVX3lxTE5wal9FeTJPVERWQ2xlVkpnWUdIZWV3azNHQlhJUHZ6X0VHOXBPV1oxRi12akNRU1d0T3QtU0tvTVNZcXMyMXRjc3NTTzV5UWxPd0VuOGR5MGo4SmoxSWpLbF9fZmdZVVY3ZFhhWUgyVkdndmlIdXc?oc=5)
+## 11. [德乌合资企业十个月在德国生产一万架Linza 3.0无人机](https://roboticsandautomationnews.com/2026/12/15/german-ukrainian-venture-says-it-produced-10000-drones-in-10-months/108698)
 
-中信证券发布观点称，OpenAI新模型正进入机器人应用场景，并由此判断物理AI供应链进入配置窗口。现有材料仅保留这一投研结论，未说明新模型的名称、能力指标、落地机器人形态，也未列出具体供应链环节、受益企业或财务预测。因此，该消息可确认的核心是券商将模型进展、机器人场景与物理AI产业投资节奏联系起来，而非某款机器人已经完成商业部署。
+Quantum Frontline Industries由德国Quantum Systems与乌克兰Frontline Robotics合资成立，宣布在德国用十个月生产一万架Linza 3.0无人机，提前完成首份生产合同。生产于2026年2月启动，Frontline提供授权设计与培训，Quantum Systems提供德国生产基础设施和运营，一万架飞机面向乌克兰。双方还计划为2027年后续订单扩产，增加Linza及Zoom侦察无人机；公告未披露订单金额或独立产线评估。
 
-**为什么重要：** 该观点把基础模型进展与物理AI供应链投资窗口相连，可作为观察机器人产业预期变化的参考，但不能据此判断实际落地规模。
+**为什么重要：** 该案例展示无人系统设计与跨国工业产能的快速组合，为机器人产业观察供应链分工、产能爬坡和合同交付提供了量化样本。
 
-> 来源：BigGo Finance｜发布时间：2026-12-14 11:35
+> 来源：Robotics & Automation News｜发布时间：2026-12-15 18:40
 
-## 12. [出版商称Meta曾计划扫描数百万本图书训练AI，或销毁实体书](https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning)
+## 12. [ImPress: Imitation Learning from VR Human Demonstrations via Contact Pressure-Guided Retargeting](https://arxiv.org/abs/2612.22931v1)
 
-据Politico披露，Meta内部“Project Vellum”曾计划在数月内购买并扫描多达2000万本图书，以规避盗版语料争议；相关文件来自出版商和数百名作者对Meta的版权诉讼。另有文件显示，员工曾讨论两周内斥资8000万美元购买100万本书，并称相关行动开始影响全球扫描仪供应。Meta回应称法院已认定此类做法属于合理使用；是否销毁扫描后的图书尚不明确，但内部材料显示公司考虑过该方案。
+ImPress研究如何从沉浸式虚拟现实的人类演示学习灵巧机器人操作，核心表示并非单纯手部轨迹，而是接触压力。作者认为，灵巧操作同时取决于手与物体、物体与环境之间的交互，压力可描述这些接触并指导人机重定向。该框架把演示采集、接触建模和动作迁移连成一条路径，为视觉演示难以表达力交互、遥操作数据受本体差异限制的问题提供新的学习信号。
 
-**为什么重要：** 事件凸显通用模型训练数据的版权与合规成本，机器人基础模型若复用类似数据管线，也需将授权、来源和合理使用风险纳入研发治理。
+**为什么重要：** 接触压力为重定向补充了视觉轨迹缺失的力交互信息，有望降低灵巧操作数据采集门槛并提升跨本体迁移质量。
 
-> 来源：The Verge｜发布时间：2026-12-14 23:27
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-15 02:57
 
-## 13. [OpenAI发布GPT-6.3 Astra，港股物理AI板块走强、Innovusion涨逾14%](https://news.google.com/rss/articles/CBMidkFVX3lxTE5VRzFjaUpCVzZ0Ylhyak5oNHVoTEI1RXdWNy1CcjdLYkUyTUhITFdCd3ViMXFMYndxTi1DNlluOHFCa2tLZE1fVmlRUTF4ejFjUWlCZjZZcDlqWnpGdTBSVndwZk1JYm1EYi0yaTlXVEt4SmZfRFE?oc=5)
+## 13. [SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning](https://arxiv.org/abs/2612.22962v1)
 
-BigGo Finance消息称，OpenAI发布GPT-6.3 Astra后，香港物理AI相关股票走强，其中Innovusion涨幅超过14%。现有材料仅能确认模型发布与板块行情被同时报道，未提供GPT-6.3 Astra的技术规格、机器人能力或开放方式，也未列出其他个股表现、上涨时段及成交数据。因此，该消息反映的是资本市场对物理AI题材的反应，不能直接视为相关公司已获得订单或机器人业务实现增长。
+SuperSafe面向通用人形机器人全身控制中的安全运动跟踪，要求系统既能跟踪多样人体动作，又能在物理世界维持安全。论文将问题表述为安全约束强化学习，并联合合成安全跟踪策略及其候选前向不变集，以后者充当安全证书。不同于只提高跟踪精度或事后添加限幅，该工作共同优化策略学习与可验证安全集合，直接处理高动态全身控制中表现与安全难以兼顾的矛盾。
 
-**为什么重要：** 该行情显示新模型发布可能迅速影响物理AI资产定价，但产业判断仍需区分短期市场情绪与机器人技术落地、客户订单及收入贡献。
+**为什么重要：** 把安全证书纳入全身控制学习，有助于人形机器人在高动态动作中获得可检查的安全依据，而非仅依赖经验性限幅。
 
-> 来源：BigGo Finance｜发布时间：2026-12-14 16:55
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-15 02:59
 
-## 14. [Xbox撤销因《GTA VI》粗俗成就名称误触发的账号封禁](https://www.theverge.com/games/1055594/microsoft-xbox-gta-6-profanity-achievement-ban)
+## 14. [Playing to Their Strengths: Matching Task Objectives to Humanoid Motion-Tracker Capabilities](https://arxiv.org/abs/2612.22832v1)
 
-微软正在撤销一批Xbox账号的临时封禁：玩家完成《GTA VI》第二章主线任务后，会自动解锁并分享名为“Tits Ass Drug Money”的成就，随后遭其他用户举报。自动审核系统未能识别被举报的是游戏成就通知而非玩家主动发言，导致部分账号被封两天、无法申诉，并留下可能累积至永久封禁的处罚记录。Xbox Support已承认误判，表示已发布修复并开始移除相关封禁。
+MATCHA针对长时程人形任务中单一运动跟踪器能力不均的问题：手腕精确跟踪利于操作，全身交互适合搬运大物体，上下楼梯则要求精确落脚点。系统让用户或大语言模型智能体说明任务目标，再由调度器组合多个预训练跟踪器的优势，而非重新训练一个包揽所有技能的控制器。研究将任务语义、跟踪器能力匹配与长时程人形执行统一起来，对复杂操作与全身移动衔接尤其具有参考价值。
 
-**为什么重要：** 此事虽不直接涉及机器人，但其自动审核误判与申诉失效说明，具身系统部署同样需要语境识别、人工复核和可撤销的自动决策机制。
+**为什么重要：** 按任务目标调度专用跟踪器，为人形机器人衔接精细操作、重物搬运和移动提供模块化路径，可减少全能控制器训练负担。
 
-> 来源：The Verge｜发布时间：2026-12-14 18:36
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-15 02:10
 
-## 15. [机器人餐饮配送服务在英国诺丁汉正式上线](https://news.google.com/rss/articles/CBMiW0FVX3lxTE1RSklPYWVqZlRCZ0JETGY0Y1pzdUN3VW5lTk5XVk1KRS1zX0R5VmY0OS1CVkVWTWxSSy0zYmRIYzJVbWZqUmhOb2dlQ25GR1ZqclBFalJEU2d5WEU?oc=5)
+## 15. [NVIDIA：模型持续升级时，企业应投资知识、评测与工作流](https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better)
 
-BBC报道，一项机器人餐饮配送服务已在英国诺丁汉上线，标志着当地开始通过机器人提供餐食配送。现有材料未披露运营企业、机器人型号、投放数量、服务范围、配送时段、合作餐厅或收费方式，也没有说明其自主导航能力和远程人工介入机制。因此，目前可确认的进展仅是服务启动及所在城市，不能进一步推断其已覆盖全城、实现完全无人化或形成规模化商业运营。
+NVIDIA在Nemotron Labs文章中提出，模型持续升级时，企业应沉淀自身知识、评测与工作流，通过开放模型后训练平衡准确率、成本和部署控制。Glean将后训练Nemotron搜索模型与前沿模型组合，报告流程延迟约降50%、token用量减少25%；Scale AI与Skydance的案例在供应商贷记通知单任务上达到生产前沿模型相近准确率，响应快5倍、推理成本约低40倍。文章主张用内部评测选择模型，并借工作反馈持续改进智能体。
 
-**为什么重要：** 该上线消息为观察配送机器人进入真实城市服务提供了案例，但缺少车队规模、运行数据与运营方信息，商业成熟度仍待核实。
+**为什么重要：** 对具身智能团队而言，可复用的任务数据、内部评测和工作流比追逐单一模型更可持续，也关系机器人系统的成本与迭代。
 
-> 来源：BBC｜发布时间：2026-12-14 14:12
+> 来源：NVIDIA Blog｜发布时间：2026-12-15 01:00
 
 ---
 
-生成时间：2026-12-14T23:54:46+08:00
+生成时间：2026-12-16T04:30:06+08:00
 
 本日报由自动化系统辅助整理，重要信息请以原始来源为准。
