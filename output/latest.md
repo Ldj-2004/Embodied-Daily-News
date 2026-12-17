@@ -1,127 +1,127 @@
-# 具身智能日报｜2026-12-16
+# 具身智能日报｜2026-12-17
 
-## 1. [HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling](https://arxiv.org/abs/2612.24933v1)
+## 1. [Physical Intelligence发布新机器人“大脑”，OpenAI Skydive引发“ChatGPT时刻”讨论](https://news.google.com/rss/articles/CBMi2gFBVV95cUxNRkVPZVNBbklBa1JYN0lxSldjeG1FVmx2RjQ4c2FURFphUng0UjRXSFhDSXJrMkJ0MFE0OElDZDB1TG5KZ0ZueW1YRGJtUmc2WEljc0pwcW5OZ0MtR2N4RHk0UlNIRUlyRUl6SG1yUUZjOUJ3VjJVYU51Q2ZOZFk5elpZS095ZW9mZWlEM0w4REtaY3dDVGpNc2hvRzFJajhZc1NOOUJaRE1nRURyY1pibEpTemFmNzY5ZjZWXzg2UEhRZEFwX3Y1MHRyUDVGTDRKMUR2N082RVlfdw?oc=5)
 
-通用机器人需要利用机器人演示之外的多样世界经验，HWM-0（Horizon World Model）因此将具身理解、世界预测与动作预测整合到统一世界模型中。其核心思路是让同一模型同时处理对环境与自身行为的理解、未来状态推演以及动作学习，为跨任务机器人学习提供共同基础，并探索通过扩大世界经验来源推动通用机器人能力扩展。报告将该统一建模路径作为规模化机器人学习的技术起点。
+《Fortune》报道，Physical Intelligence公布一款新的机器人“大脑”，报道同时提及OpenAI的Skydive，并把相关进展放入机器人领域是否迎来“ChatGPT时刻”的讨论。现有材料没有披露新系统的名称、模型架构、适配平台、实验任务或量化结果，也没有说明Skydive的具体技术形态，因此无法进一步确认两者关系及实际能力。可确定的信息仅限于新系统发布和行业讨论升温，不宜据此推断其已实现通用操作或规模部署。
 
-**为什么重要：** 统一世界模型把环境预测与动作学习置于同一框架，有助于减少对单一机器人演示数据的依赖，为通用具身策略的规模化训练提供新路径。
+**为什么重要：** 这一报道反映机器人基础模型正在获得更高行业关注，也提醒研究者将发布热度与可验证能力分开，避免在缺少任务、平台和对比数据时直接套用“ChatGPT时刻”的判断。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-16 01:26
+> 来源：Fortune｜发布时间：2026-12-16 23:00
 
-## 2. [Hierarchical Policy Learning for Dexterous Manipulation: Status and Future](https://arxiv.org/abs/2612.24999v1)
+## 2. [EtherWM: Large Video Models for Minute-Long Robot World Modeling](https://arxiv.org/abs/2612.26939v1)
 
-多指灵巧手以人手为参照，可直接复用为人手设计的工具与操作策略，被视为通用具身操作的重要末端执行器。该文围绕灵巧操作中的分层策略学习梳理研究现状并讨论未来方向，关注如何把复杂手部控制组织为不同层级的决策与学习问题，以发挥多指结构在工具使用和通用操作中的潜力，并为后续方法选择与研究规划提供参考。
+EtherWM面向分钟级机器人世界建模，将33B参数的MiniMax-H3大型视频模型适配到需要持续动作跟随和交互一致性的场景。方法设置轻量Motion Tower，根据视觉历史与已执行轨迹预测潜在状态变化，通过显式转移预测和可学习的流校正，利用转移结果与H3干净视频估计之间的分歧改进预测。研究重点是缓解长时域生成中动作响应逐渐失真、交互一致性难以维持的问题。
 
-**为什么重要：** 分层策略有望拆解多指灵巧手的复杂控制难题，为工具复用、跨任务操作和通用机器人末端执行器研究提供系统化参考。
+**为什么重要：** 分钟级世界建模关系到机器人能否在更长任务中预测动作后果并保持交互一致，该路线也为大视频模型接入轻量运动预测与校正模块提供了研究思路。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-16 02:01
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-17 00:49
 
-## 3. [Camera is All You Need: Teaching VLA Contact-rich Manipulation without Force Sensors](https://arxiv.org/abs/2612.24864v1)
+## 3. [WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models](https://arxiv.org/abs/2612.26898v1)
 
-视觉—语言—动作模型已能完成多种视觉引导操作，但插入、按压等富接触任务不仅取决于机器人运动到哪里，还取决于施加多大力度，现有VLA在这类场景仍有困难。该研究提出仅依靠相机、无需力传感器的教学思路，让VLA学习富接触操作，目标是在保留视觉模型通用性的同时，降低接触任务对额外力觉硬件的依赖。
+WAIM研究汇集不同机器人本体的操作经验，以减少在每个平台重复示教同一技能的需求，并考察动作表示如何影响跨机器人知识共享及预训练视频先验的利用。其World Action Image Models采用视频式世界动作模型框架，联合预测观测与动作，把世界建模、动作预测和图像表示放进同一学习过程。工作目标是扩展跨本体操作预训练，让已有操作经验更易复用到不同机器人平台。
 
-**为什么重要：** 相机方案若能覆盖插入与按压等接触任务，可降低力传感器带来的硬件和集成成本，推动VLA进入更精细的机器人装配与操作环节。
+**为什么重要：** 跨本体经验复用可降低逐平台采集示教和调参的成本，而联合观测与动作预测有助于检验视频先验能否真正转化为可执行的机器人操作知识。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-16 00:49
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-17 00:26
 
-## 4. [Predicting Semantic Latents for Robust and Efficient World-Action Models](https://arxiv.org/abs/2612.24777v1)
+## 4. [SMASH让人形机器人仅凭机载摄像头完成乒乓球对打](https://spectrum.ieee.org/ping-pong-humanoid-robot)
 
-World-Action Models通过共同预测未来像素与机器人动作，将预训练视频生成模型用于机器人控制，但像素生成容易受光照、外观等与控制无关的因素干扰。该研究改为预测语义潜变量，构建更稳健、高效的世界—动作模型，使模型把容量集中于与任务相关的未来变化，而非逐项重建视觉细节，从而改善视频先验向动作学习迁移的方式。
+香港大学与具身智能公司Kinetix研发的SMASH系统，让Unitree G1人形机器人仅依靠机载摄像头完成乒乓球对打，并可在户外等无动作捕捉场地的环境运行。头部双目相机以60Hz追踪来球，机载NVIDIA Jetson Orin完成定位与规划，感知到动作端到端延迟低于20毫秒；研究团队还采集职业选手20小时、400组动作样本训练策略。其相机方案成本低于2500美元，无需通常耗资数万美元的外部动捕设备。
 
-**为什么重要：** 用语义潜变量替代易干扰的像素目标，可提升世界动作模型的控制相关性与训练效率，为视频生成先验服务机器人决策提供更稳健接口。
+**为什么重要：** 该演示把高速视觉、全身控制与低成本机载感知结合起来，为评估动态操作提供基准，也显示人形机器人摆脱专用场地、进入仓储和家庭等开放环境的可能。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-16 00:13
+> 来源：IEEE Spectrum Robotics｜发布时间：2026-12-16 23:00
 
-## 5. [Grounding Dexterous World Action Models in Physical Representations](https://arxiv.org/abs/2612.24998v1)
+## 5. [TrustIntervene: Certified Interventions via World Modeling for Real-Robot Agentic Reinforcement Learning](https://arxiv.org/abs/2612.26920v1)
 
-世界动作模型借助视频生成器的物理先验学习机器人策略，通常联合预测未来视频和动作，却把两者之间的对应关系留给模型隐式学习；这一做法在较简单操作中可能足够，但难以充分支撑灵巧控制。该研究以物理表征为灵巧世界动作模型提供基础，显式连接视觉未来与动作学习，重点改善预测目标与控制信号相互脱节的问题，使视频物理先验更直接地服务于灵巧操作。
+TrustIntervene针对真实机器人在人在环强化学习中频繁依赖人工干预的问题，研究由世界模型驱动的可认证干预。论文指出，现有干预智能体虽可重放示教或学习人的恢复经验，却通常以开环方式行动，难以在采取行动前判断后续风险。该工作把干预决策置于世界建模框架，通过预判后续状态形成干预保证，目标是同时改善真实机器人智能体强化训练的安全性与人工监督效率。
 
-**为什么重要：** 显式建立物理表征、未来视频与动作之间的联系，有助于提高灵巧策略的可解释性和可迁移性，推动世界模型走向复杂手物交互。
+**为什么重要：** 把人工接管从经验式、开环反应推进到带未来状态预判和保证的决策，可减少危险试错与监督负担，为真实机器人强化学习的安全训练提供更明确接口。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-16 02:01
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-17 00:40
 
-## 6. [Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video](https://arxiv.org/abs/2612.24835v1)
+## 6. [ABB发布OmniCore RobotDriver，向物理AI开发者开放机器人接口](https://roboticsandautomationnews.com/2026/12/16/abb-launches-omnicore-robotdriver-for-physical-ai-developers/108826)
 
-从人类第一视角视频扩展灵巧机器人学习，需要把原始RGB记录转化为逐帧对齐的监督信号，包括双手与头部相机的度量三维位姿，以及同一时间轴上的分手动作语言。Anneal用单一世界模型联合产出这些标注，将手部位姿、相机轨迹和动作语义统一到视频帧中，为从自然人类活动记录构建可用于灵巧操作学习的数据提供一体化路径。
+ABB Robotics于12月15日推出OmniCore RobotDriver软件库，为物理AI开发者提供原生C++、Python接口和官方ROS 2驱动，连接采用OmniCore控制器的工业与协作机器人。开发者可经Externally Guided Motion与Command接口实时传输机器人位置和命令，接入遥操作及AI推理工具，并记录高频反馈生成训练数据。ABB还表示，Python接口可支持把自然语言任务转换为机器人命令的AI智能体。
 
-**为什么重要：** 统一生成位姿、相机轨迹与动作语言，可降低第一视角视频转化为机器人监督数据的成本，为大规模灵巧操作模仿学习提供数据基础。
+**为什么重要：** 统一编程接口、ROS 2驱动与高频数据回流，可缩短基础模型和工业硬件之间的集成链路，让研究者在保留工业运动控制能力的同时开展AI训练与验证。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-16 00:37
+> 来源：Robotics & Automation News｜发布时间：2026-12-17 07:35
 
-## 7. [RehearseBot: Specification-Grounded Rehearsal in Physical Sandboxes for Agentic Manipulation](https://arxiv.org/abs/2612.24939v1)
+## 7. [Generative Artificial Intelligence](https://arxiv.org/abs/2612.26960v1)
 
-编程智能体可在低成本、可重置的沙盒中反复测试程序，而机器人在真实场景试错往往代价高且不可逆。RehearseBot据此提出多智能体框架，先重建观察到的场景，再在物理沙盒中依据任务规范进行演练，让操作策略在执行前接受可重复的测试与修正，面向需要多步试错的智能体操作任务降低真实环境实验风险。
+该文以哲学分析考察生成式人工智能，重点讨论语言模型及其变体。面对这类系统，作者既不采取未经审视的热情，也不作全盘否定，而是尝试建立更审慎的评价方式；现有摘要仅展示这一研究定位，未给出具体评价维度、论证结论、实验设置或与机器人系统的实证结果。因而可确认其贡献属于概念与规范层面的分析，不能将其解读为新的生成模型、训练方法或机器人性能提升。
 
-**为什么重要：** 把可重置沙盒和任务规范引入机器人智能体，可在真实执行前发现操作风险，降低实体试错成本，并为多步操作策略验证提供工程化路径。
+**为什么重要：** 这项分析提醒具身智能研究者在引入语言模型及其变体时区分概念判断与实证证据，避免以盲目乐观或全面否定替代对能力边界和适用条件的审慎评估。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-16 01:29
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-17 00:59
 
-## 8. [Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention](https://arxiv.org/abs/2612.24820v1)
+## 8. [HandLoop: A Vision-in-the-Loop Trajectory World Model for 3D Hand Motion Reconstruction](https://arxiv.org/abs/2612.27022v1)
 
-冻结的视觉—语言—动作策略一旦出现早期异常，上层机器人使用智能体需要及时介入，但现有监测方法在顺序执行场景仍有局限，早期失败因此难以识别。Smoke Before Fire面向这一缺口研究序列化VLA失败检测，把持续到来的执行信息用于判断风险，目标是在故障完全发生前发出可用信号，为上层智能体争取及时干预的时间，避免问题沿任务流程继续扩大。
+HandLoop从RGB视频重建三维手部运动，面向把人类示范转化为机器人学习数据的需求。针对遮挡和深度歧义导致的手部位姿偏移，以及既有运动先验只能在视觉估计之后修复姿态的问题，该方法把视觉置于轨迹世界模型的闭环中，使模型能够重新检查图像并预测后续运动。其目标不是仅生成看似合理的手形，而是让手部运动知识与视觉证据共同参与重建。
 
-**为什么重要：** 面向冻结VLA的序列早期预警可连接低层控制与上层智能体干预，减少失败扩大和实体损伤，是机器人自主系统安全部署的重要环节。
+**为什么重要：** 视觉闭环的手部重建有望提高遮挡场景中示范数据的时空一致性，为模仿学习、遥操作数据转化和精细操作提供更可靠的三维手部运动监督。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-16 00:32
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-17 01:35
 
-## 9. [机器人公司CEO实测OpenAI Skydive：实时视频配合鼠标即可控制真实机械臂](https://news.google.com/rss/articles/CBMiVkFVX3lxTFA3T3MxWFRaQWJTTkpiOXpabGNHZXhiRENqanl0S3RIZXNwUDRpVzVKOVhsaVZUNzZMRjczeTZQQUVqTVhyZXBWWF9vOVNVaDMyRE9fenRn?oc=5)
+## 9. [Physical Intelligence发布π1机器人基础模型，任务保持时长达到π0.7的10倍](https://news.google.com/rss/articles/CBMiqAFBVV95cUxPbGcxNDY4akxYcVU0M2syRUxwSFpWNHhmckd2RFdkMVpPZ004eE5KM242VFVKX1c0bFR4UEdkNXBtSEJiUkllY2dRTjVOdVBMc0ctRFg4cUsyb2t5OGloVEdXVXB2RTd1MTd3UXRwZ0Q1UUg5RXVOSE4tVFR5X1F1WUNTYkdnWEVwa1p1VnNrcmlKNmZ0QkY4WngxOGlSWWMwNHhySzRPdjA?oc=5)
 
-BlockBeats报道，一家机器人公司的CEO实际测试了OpenAI的Skydive，用实时视频和鼠标点击控制真实机械臂，并将其评价为“这就是机器人基础模型”。展示重点在于把观看实时画面、指定目标与机械臂执行串成直接交互流程，呈现出以视觉画面和简单指针输入驱动设备的操作方式；现有材料未披露任务成功率、适配机型或产品开放时间。
+AI Weekly报道，Physical Intelligence发布π1机器人基础模型；报道标题给出的核心对比是，π1可保持任务的时间达到此前π0.7的10倍。现有材料未说明该指标对应单次连续执行、长时任务跨度还是其他测试口径，也未提供机器人类型、任务清单、成功率、模型结构和训练数据。因而π1相较π0.7的具体改进范围及10倍结果的可复现条件仍待完整论文或技术报告确认，不能扩展为所有任务均有同等提升。
 
-**为什么重要：** 若实时视频与指针输入能够稳定映射为机械臂动作，将显著简化机器人交互和任务下发，为基础模型走向通用操作入口提供产品化参照。
+**为什么重要：** 若该长时任务指标能在明确评测中得到验证，将直接关系机器人在多阶段操作中的持续执行能力；当前信息也凸显基础模型发布需要同步公开任务设置与对比口径。
 
-> 来源：BlockBeats｜发布时间：2026-12-15 18:56
+> 来源：AI Weekly｜发布时间：2026-12-17 02:28
 
-## 10. [PokeBot: Physics-Ready Digital Twins from a Phone and a Poke](https://arxiv.org/abs/2612.25144v1)
+## 10. [Hyundai WIA与CarbonSix集成示范学习系统，推进工厂机器人技能训练](https://roboticsandautomationnews.com/2026/12/16/hyundai-wia-carbonsix-robot-learning/108769)
 
-real2sim视觉重建工具可以恢复物体形状，但外观不能唯一决定摩擦、质量分布等交互物理属性，导致数字模型未必能真实回应机器人操作。PokeBot提出低成本、易获取的解决框架，只需一部手机并主动轻戳物体，便面向仿真构建可用于物理交互的数字孪生，把便携采集与物理参数补全结合起来，缩小真实物体与仿真环境之间的差距。
+Hyundai WIA与机器人软件公司CarbonSix完成技术集成，将前者机器人平台接入后者SigmaKit学习系统，使机器人利用操作员示范和真实车间数据学习制造任务。双方在韩国义王的Hyundai WIA研究设施建立测试平台，用于验证、数据采集、训练和优化，面向零件形状或位置变化、换型频繁及依赖工人技能的场景。后续量产项目仍需客户演示、技术验证和商业可行性审查，目前尚未公布生产客户或量化部署规模。
 
-**为什么重要：** 低成本补齐摩擦与质量分布等物理信息，可提升数字孪生对真实交互的还原度，降低real2sim数据采集门槛并改善仿真训练迁移。
+**为什么重要：** 该合作把示范学习置于真实制造数据和工厂测试平台中验证，有助于检验机器人学习在频繁换型与工件变化下的稳定性，而不仅是算法演示效果。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-16 02:59
+> 来源：Robotics & Automation News｜发布时间：2026-12-17 05:47
 
-## 11. [Toward Accessible Surgical Robotics Research: Wrist-Mapped Teleoperation of a 7-DoF Industrial Manipulator](https://arxiv.org/abs/2612.24847v1)
+## 11. [Towards Performance Evaluation of Object Tracking for Rapid Drone Motion in LWIR](https://arxiv.org/abs/2612.27072v1)
 
-工业机械臂有望降低手术机器人研究的设备门槛，但整臂逆运动学会把姿态指令分配到冗余关节，在狭窄的多机器人工作空间中引发不期望的近端运动。该研究以七自由度工业机械臂为平台，提出腕部映射遥操作方案，把操作者的控制重点映射到腕部，探索在保留工业平台可及性的同时改善受限空间中的姿态控制，为手术机器人研究提供更易部署的实验路径。
+论文关注利用长波红外（LWIR）视频实时跟踪高速运动无人机，指出这一能力对民用和军用应用都很重要。研究面向热红外视频中目标尺寸很小且运动迅速的场景，拟评估现有目标跟踪算法的实际表现；但当前摘要仅说明问题背景，并指出现有算法在此类目标上的行为尚不清楚，未提供数据集规模、无人机速度、对比方法、评价指标或实验结论。因此可确认其贡献方向是性能评估，而不能预先断定某种跟踪器已经满足实时性或复杂环境部署需求。
 
-**为什么重要：** 腕部映射有望抑制冗余关节带来的危险近端运动，让低成本工业机械臂更适合受限空间实验，扩宽手术机器人算法研究的硬件基础。
+**为什么重要：** 该评估方向有助于揭示小型高速无人机在长波红外条件下的感知难点，为反无人机系统、低空监测及机载视觉选择跟踪算法和验证实时性能提供依据。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-16 00:42
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-17 01:58
 
-## 12. [赛力斯发布物理AI品牌AIROB，并在超级工厂部署人形机器人](https://news.google.com/rss/articles/CBMi2AFBVV95cUxPakNWb3ZrV1RERk41RlFGVEp1SllJTHJPX094eUNMV2RCaDF0ZExhZHZaSE8zcTZnek1acmhVMTVPYkEtWUx2RDFHcER6alVZZFNLdzNzR2x6dVIwa1RmSEtsdkF4dG5kT1hsSFVtVDd3LV92blBqUVF2NmZnSVpPNG90SV9TMDctQW1XNlk5NjlpSkdZSEFBM2h6VVlrQzh4TVV5d0p6V3pjZGFKSUVOSW9Wc2ZCZDVvb0p4bU9fYlN2dkJfQjdrdTE4U2ZaRGtxaU40Z2ppSWM?oc=5)
+## 12. [Act to See: Evolving Articulated Memory for Vision-Language Manipulation](https://arxiv.org/abs/2612.27082v1)
 
-赛力斯发布物理AI品牌AIROB，并在其超级工厂部署人形机器人，将新品牌亮相与制造场景落地同步推进。已知信息表明，AIROB承载其物理AI业务方向，人形机器人则进入超级工厂这一生产环境；这形成了从品牌、技术方向到工厂应用的组合布局，但现有材料未给出机器人数量、具体工位、自主能力或后续量产安排。
+Act to See研究铰接物体操作中外观信息不足的问题：短暂交互虽能暴露部分运动学结构，后续规划仍需要持续保留并更新这些知识。该视觉语言模型引导框架把物体运动学、任务进度和交互结果组织为结构化、可演化的关节记忆，使机器人依据交互历史安排后续动作，而非只看当前图像。由此，主动探索与后续视觉语言操作规划被连接到同一记忆更新过程。
 
-**为什么重要：** 汽车品牌把物理AI与人形机器人部署放进同一制造体系，为整机量产、工厂数据采集和真实工位验证提供协同条件，也加剧产业落地竞争。
+**为什么重要：** 可演化记忆为铰接物体的多步操作补充当前观测之外的信息，也为视觉语言模型决定何时主动探索、如何利用既往交互结果提供了结构化研究路径。
 
-> 来源：Gasgoo｜发布时间：2026-12-15 15:03
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-17 02:03
 
-## 13. [Boston Dynamics与Veho合作，将先进机器人技术引入包裹配送](https://news.google.com/rss/articles/CBMisAFBVV95cUxQTXR4cjRlaVlOV3VTUkJ5MjE1cHVIOXZCTkR5YUg2TVFTbVFFTjdyMi1oY2JYRXVpVWl6M05qeFJTYjEtWmdBdFZXRmZyQ2oybmdnU0tja0lkSkFjRjVCUHV4LUMweExSLU1xMFpKQ0stZjMyYng2OWpQQVBhd3ZkNnBRUUhoVEJmanU3STd2eHE0VXZ4VDkxaVo0amJnTy05UFd1TDhwQnVBZk5LY2d6Sw?oc=5)
+## 13. [MOSAIC: Benchmarking Late-Bound Robotic Manipulation](https://arxiv.org/abs/2612.27226v1)
 
-Boston Dynamics宣布与包裹配送企业Veho合作，把先进机器人技术引入包裹配送流程，合作方向明确指向物流中的实际作业需求。双方将以Boston Dynamics的机器人研发能力与Veho的配送业务场景为结合点，探索机器人在包裹处理与配送体系中的应用；已提供材料未披露部署城市、机器人型号、订单规模、商业化时间表或双方具体分工。
+MOSAIC提出并评测“晚绑定操作”：机器人先收集经验，之后才获得具体任务指令，因此当前观测并不充分，历史经历中也只有与任务相关的部分真正有用。该基准针对既有记忆策略通常直接处理完整历史的做法，考察模型能否在事后到来的请求下筛选经历并完成操作。它为长期记忆、历史信息选择和任务条件化控制提供统一测试场景，突出把被动经历转化为按需操作能力的问题。
 
-**为什么重要：** 机器人企业与配送网络直接合作，可把技术研发对准真实包裹流和现场约束，为物流机器人验证商业价值、可靠性及运维模式提供场景。
+**为什么重要：** 晚绑定更贴近机器人在未知后续任务时持续积累经历的使用方式，该基准可检验记忆系统是否真正会检索和组织相关经验，而非仅保存更长的视频历史。
 
-> 来源：Boston Dynamics｜发布时间：2026-12-16 01:29
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-17 02:59
 
-## 14. [Boston Dynamics计划在美国包裹配送场景部署Spot机器人](https://news.google.com/rss/articles/CBMiWkFVX3lxTE9MMXFoOWo0ZHZKZUpXTTFkSjliUmZtSEJEZDNJSzlnZWI5Z3F4OFBMT3J5MXAyV0NQRlBwd1ViWHJJdmVEb1ZCMlRTcEU0azAzRHVYMWxIUTUxUQ?oc=5)
+## 14. [Safety Handshakes: Bidirectional Assurances for Hierarchical Embodied Systems](https://arxiv.org/abs/2612.27056v1)
 
-据韩联社报道，Boston Dynamics计划在美国包裹配送场景中部署Spot机器人，将这一机器人产品引入美国物流作业，应用目标直接落在包裹配送。报道所指向的重点是实际配送业务的部署安排，体现机器人企业与物流场景结合的方向；现有摘要没有说明首批投放数量、覆盖地区、承担的具体配送环节、人工配合方式或正式启用时间。
+Safety Handshakes面向决策跨越多个异构自治层级的智能体式具身系统，研究分层安全保证。论文指出，传统安全机制虽能提供物理层面的保证，却难覆盖隐式、依赖上下文且动态演化的危险；智能体式推理具有语义灵活性，又缺乏时间与物理保证。该工作以双向保证的“安全握手”衔接不同层级，尝试在语义判断和可执行安全约束之间建立明确接口。
 
-**为什么重要：** Spot进入美国包裹配送计划，为机器人落地提供真实物流检验场，也将推动行业评估其在高频任务中的可靠性、人机协作与部署成本。
+**为什么重要：** 双向保证有望让高层语义推理与低层实时控制各自承担可检查的安全责任，为多模块机器人减少层级间假设不一致和安全约束断裂提供设计思路。
 
-> 来源：Yonhap News Agency｜发布时间：2026-12-16 12:56
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-17 01:50
 
-## 15. [法院称欧盟有权审查小型交易，但在英伟达相关案件中行动过晚](https://news.google.com/rss/articles/CBMirwFBVV95cUxOTXhrMEJJNDd3R0ozdEZYWWRZQUFkdUg5bzlPd2lyenlCaXBrY2hWNTlpX016akRKb2o3UDZveVpXNUNhd2xfRGxLZEFZaFFMWHBaLXNwN2xNd2JwUHNkand4Xzh4MUVLSldud051cExGcUV2MnE4angwUjFkNlJtaldPU1JNZDYta3pRck1WTUhmV0tjNEFwZXZmeENFSGRSbER4TFNkYnhXd1RQRS13?oc=5)
+## 15. [Force Sensorless Learning-Based Adaptive Admittance Control for Cooperative Dual-Arm Manipulations](https://arxiv.org/abs/2612.27036v1)
 
-法院表示，欧盟有权审查规模较小的交易，但在英伟达相关案件中采取行动过晚。该表态同时划出了两个边界：交易体量小并不当然排除欧盟竞争审查，监管机构可以介入；与此同时，审查权仍受程序与时间要求约束，英伟达案中的迟延影响欧盟据此推进处理。现有摘要未披露交易标的、涉案金额、判决对交易本身的直接影响及后续救济安排。
+该工作面向协作式双臂操作中的人机物理交互，提出不依赖力/力矩传感器的学习型自适应导纳控制框架。研究针对力传感器增加硬件成本、测量噪声较大，以及固定导纳参数难以适应负载和交互力变化的问题，通过学习调节柔顺行为，在无直接力反馈的条件下支持双臂协作操作。框架重点兼顾物理交互可靠性、对载荷变化的适应性以及硬件配置简化。
 
-**为什么重要：** 该裁决强化小型科技交易的监管不确定性，可能影响AI芯片与机器人企业的并购、技术整合和投资节奏，具身产业需更重视合规时点。
+**为什么重要：** 无力传感器的自适应柔顺控制若能在真实系统中验证，可降低双臂协作平台的硬件与维护门槛，并为负载变化下安全的人机物理交互提供更灵活方案。
 
-> 来源：Reuters｜发布时间：2026-12-16 18:29
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-17 01:42
 
 ---
 
-生成时间：2026-12-16T20:36:27+08:00
+生成时间：2026-12-17T15:27:14+08:00
 
 本日报由自动化系统辅助整理，重要信息请以原始来源为准。
