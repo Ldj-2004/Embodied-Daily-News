@@ -1,127 +1,127 @@
-# 具身智能日报｜2026-12-18
+# 具身智能日报｜2026-12-19
 
-## 1. [Boston Dynamics Atlas在现代美国工厂零件排序测试中达98%成功率，计划2028年部署产线](https://news.google.com/rss/articles/CBMidkFVX3lxTE1tYlBtZ1ZBb1RnS05GZ2tGNUxoUV9LSDFIdXJXbXFFdVVheTFGLXNDOXhwdEthZG8ycWQ2NHRDS0tPLW1ydFRDZGNCSHowQmt1TVhFNXBLX2tyVm5XSXl6TzdwQ3ZDQTNNbVlVY05jcWpka1NvZlE?oc=5)
+## 1. [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](https://arxiv.org/abs/2612.29351v1)
 
-BigGo Finance报道称，Boston Dynamics的Atlas已在现代汽车美国工厂开展零件排序作业，并取得98%的任务成功率；报道同时给出2028年部署生产线的目标。该进展将人形机器人的测试场景落到制造物料处理流程，但现有摘要未说明成功率对应的样本规模、测试持续时间、异常定义及人工接管情况，也未披露部署产线、数量和商业化条件，因此尚不能据此推断整线自主运行能力。
+EgoCraft 研究将大规模第一视角人类视频转化为机器人可学习的操作技能，重点解决视频缺少可靠动作标签、与遥操作示范存在视角差异，以及人手与机器人末端运动学不一致等问题。该方案把这些差异视为数据利用流程的核心设计约束，而非将人类视频直接等同于机器人示范，为利用日常人类经验扩充操作训练数据、探索跨具身技能迁移提供方法路径。
 
-**为什么重要：** 零件排序测试把人形机器人评价推进到真实制造任务，2028年目标也为产线验证、可靠性考核与部署规划提供了观察节点。
-
-> 来源：BigGo Finance｜发布时间：2026-12-17 08:25
-
-## 2. [EgoCraft: A Recipe for Turning Human Experience into Robot Skills](https://arxiv.org/abs/2612.29351v1)
-
-EgoCraft研究如何将大规模第一视角人类视频转化为机器人操作技能，以利用其中覆盖的多样交互与环境。由于这类视频缺少可靠动作标签，且在观察视角、末端执行器运动学上不同于机器人遥操作数据，论文围绕数据利用所需的系统设计展开，而非把人类视频直接视为可训练轨迹，核心目标是保留人类经验的规模优势，并为策略学习提供可用监督。
-
-**为什么重要：** 该研究为利用海量第一视角视频训练操作策略提供了系统化思路，有望缓解机器人遥操作数据规模与多样性不足的问题。
+**为什么重要：** 该工作有望降低操作学习对遥操作示范的依赖，为人类经验向不同机器人迁移及训练数据规模化提供新的方法思路与工程参考。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 02:38
 
-## 3. [波士顿动力Atlas在现代工厂测试中约每20分钟需要人工协助](https://news.google.com/rss/articles/CBMidEFVX3lxTE02aGdkVkowMkVISWJqdzNBcFdtamJyZjB3Tk1wOUVhVnQ1SG1uVndyZmo4eENjd1BRcWlUNXdvWVlxbEhQSFFSUm14QS02YTlUeDMwS1hWc3BpLVN3QVh6OGFKdGlwQjVqa3BKSXBNd1l6WlRx?oc=5)
+## 2. [ChatGPT 的 Skydive 电脑语音控制功能登陆 Windows](https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control)
 
-International Business Times报道，Boston Dynamics的Atlas在现代汽车工厂测试期间，约每20分钟便需要一次人工协助。该阶段性观察把评价重点从单次演示成功率转向持续自主运行、异常恢复和产线节拍；现有摘要未说明测试任务、样本规模、统计周期及人工介入类型，也未给出不同工况下的差异，因此不能将这一频率直接等同于整线部署能力或所有任务下的稳定表现。
+OpenAI 将本周早些时候登陆 macOS 的 ChatGPT Skydive 电脑语音控制功能扩展到 Windows 桌面应用，用户可授权其录制音频和屏幕内容，以语音操控电脑；OpenAI 称不会保存屏幕图像或音频。该功能最初面向每月100美元起的 Pro 与 Business Premium 用户，即日起至1月2日，每月20美元的 Plus 和 Business Standard 订阅者也可每周免费试用一小时，报道援引实测称其响应迅速。
 
-**为什么重要：** 持续运行中的介入频率直接影响人形机器人的产线可用性与人力成本，提示产业需同步评估异常恢复和长期稳定性。
+**为什么重要：** 语音直接操控电脑展示了感知屏幕并执行动作的通用智能体路径，其权限、隐私与交互效率经验也可借鉴到机器人控制。
 
-> 来源：International Business Times｜发布时间：2026-12-17 21:46
+> 来源：The Verge｜发布时间：2026-12-19 07:04
 
-## 4. [DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](https://arxiv.org/abs/2612.29037v1)
+## 3. [Flow Policy Optimization with Steerable Editing](https://arxiv.org/abs/2612.29330v1)
 
-DirectAct针对世界动作模型与视觉语言动作模型中的flow-matching动作专家，研究跳过迭代去噪、直接预测整段动作块的可行性。方法采用确定性预测，并保留条件骨干与动作专家的既有架构，目标是在降低计算开销的同时维持控制性能；候选摘要未给出具体基准提升、实时频率或适用任务范围，因此其核心贡献是简化动作生成路径并进行系统检验，而非确认可普遍替代去噪方案。
+Flow Policy Optimization with Steerable Editing 面向流策略的在线强化学习，针对多模态动作建模虽适用于通用机器人控制、但交互数据与多步生成成本较高的问题。不同于仅提高高价值动作概率或直接筛选样本，该方法把当前价值较低的动作也视为可编辑候选，结合动作采样与价值引导编辑，将其移向高价值区域，以提升在线优化的数据利用与计算效率。
 
-**为什么重要：** 省去迭代去噪有望缩短动作推理链路并降低部署算力需求，为高频机器人控制和更大规模策略评估提供更高效的选择。
-
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 00:11
-
-## 5. [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation](https://arxiv.org/abs/2612.29342v1)
-
-SwiftWAM面向高频闭环操作，探索从零训练的滚动多时域潜在世界—动作模型。论文指出，通用机器人代理覆盖面广但运行较慢，现有世界动作模型又常依赖数十亿参数的预训练视频或视觉语言骨干，在消费级GPU上产生较高推理延迟；该工作因此寻找更高效的模型形态，希望兼顾领域执行速度与实时控制需求，并减少对大型预训练骨干的依赖。
-
-**为什么重要：** 该方向直指世界动作模型在普通硬件上的实时部署瓶颈，有助于降低机器人闭环控制的算力门槛、推理延迟与实验成本。
-
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 02:34
-
-## 6. [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning](https://arxiv.org/abs/2612.29441v1)
-
-MEO-WM研究面向零样本机器人规划的多视角、高效率世界模型，服务于无需任务专项训练的操作规划。现有潜在世界模型规划常依赖单一相机视角，三维感知精度与抗遮挡能力受限；直接扩展到多视角虽可能提高规划准确性，却会显著增加计算成本。该工作将多视角信息与效率目标共同纳入模型设计，试图缓解感知增益与规划开销之间的矛盾。
-
-**为什么重要：** 多视角感知与计算效率的协同设计，可为遮挡环境中的零样本规划提供更实用的世界模型路径，减少任务专项训练需求。
-
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 02:59
-
-## 7. [Flow Policy Optimization with Steerable Editing](https://arxiv.org/abs/2612.29330v1)
-
-该论文研究利用在线强化学习优化flow policy，以缓解交互数据昂贵和多步动作生成带来的开销。作者提出带可引导编辑的优化思路：不仅让流分布倾向当前高价值动作，也保留并改造当前价值较低、但经编辑可进入高价值区域的样本，从而扩展可优化动作的来源。候选摘要未披露具体实验增益，重点在优化机制本身，以及动作生成与编辑如何协同。
-
-**为什么重要：** 该机制为在线策略优化提供了更充分利用样本的思路，可能改善昂贵机器人交互中的探索效率与流策略训练成本。
+**为什么重要：** 把低价值动作转化为可优化候选，可减少在线强化学习中的无效采样与生成开销，为通用机器人策略的高效持续改进提供路径。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 02:29
 
-## 8. [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](https://arxiv.org/abs/2612.29333v1)
+## 4. [MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning](https://arxiv.org/abs/2612.29441v1)
 
-WISP探索让视觉语言模型把任务知识直接写成一个小型策略网络的权重，而非在每个控制步反复查询模型。该网络在单次rollout中依据关节与触觉反馈控制灵巧手，rollout之间再由视觉语言模型检查表现并迭代修正策略，形成权重空间编程流程；其目标是从零获得可部署的灵巧操作策略，并把高层任务知识与低层闭环控制分离。
+MEO-WM 针对潜空间世界模型零样本机器人规划中的单视角限制，研究多视角感知收益与计算成本之间的权衡。单摄像头会削弱三维感知精度并降低遮挡鲁棒性，直接扩展多视角又会显著增加规划开销；该效率导向的多视角世界模型面向无需任务专项训练的操作规划，力求保留多视角几何信息，同时让候选动作评估维持可承受的计算量。
 
-**为什么重要：** 把视觉语言模型的任务知识压缩进轻量闭环策略，可减少控制过程中的大模型查询，为灵巧手实时部署提供新路径。
+**为什么重要：** 在遮挡与三维感知更可靠的多视角建模和实时规划成本之间取得平衡，有助于提升零样本机器人操作规划的实用性与部署效率。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 02:31
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 02:59
 
-## 9. [DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training](https://arxiv.org/abs/2612.29272v1)
+## 5. [SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation](https://arxiv.org/abs/2612.29342v1)
 
-DexLoop提出面向真实机器人后训练的异步边云学习系统，将机器人端执行与云端策略学习解耦，使现实交互和策略改进能够异步进行。论文关注从真实世界交互获得高性能、可部署策略时的时间、算力和人力成本，并给出单任务评估；候选摘要未列出完整结果，因此应将其视为学习基础设施与训练流程贡献，其扩展性和泛化主张仍需结合完整实验判断。
+SwiftWAM 比较通用机器人智能体与世界动作模型的执行特点，指出后者虽适合快速的领域专用控制，却常依赖数十亿参数的预训练视频或视觉语言骨干，难以在消费级 GPU 上开展高频闭环推理。该研究从头训练滚动多视界潜空间世界动作模型，以较轻量方式兼顾动作预测与实时操作，重点探索世界动作模型的高效形态，而非继续扩大通用骨干。
 
-**为什么重要：** 异步边云流程可提高真实机器人数据采集与策略更新的并行度，为降低后训练成本和扩大部署规模提供基础设施思路。
+**为什么重要：** 轻量化世界动作模型若能兼顾预测与闭环速度，将降低实时操作对大型预训练骨干和高端算力的依赖，利于机器人端部署。
 
-> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 01:58
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 02:34
 
-## 10. [What Your Policy Cannot See: Robot Data Curation via Observability Estimation](https://arxiv.org/abs/2612.29411v1)
+## 6. [What Your Policy Cannot See: Robot Data Curation via Observability Estimation](https://arxiv.org/abs/2612.29411v1)
 
-FOCUS从信息论角度评估离线机器人示范数据的可观测性，即策略观察究竟包含多少与动作相关的信息。论文指出，即使示范最终成功，也可能遗漏决定动作所需的关键信息，而现有数据筛选较少显式处理这一质量维度；该框架将“示范是否成功”与“策略能否看见决策依据”区分开，为模仿学习数据整理提供依据，并补充仅按任务结果筛选数据的做法。
+该研究关注机器人模仿学习中被忽视的数据质量问题：示范即使完成任务，也可能缺少与动作决策相关的信息。FOCUS 以信息论方式量化离线示范的可观测性，即策略观测能在多大程度上解释产生动作所需的信息，并将该指标用于机器人数据筛选，把数据整理从“是否成功”推进到“策略能否看见关键依据”，以剔除信息不完整的示范、提高训练数据有效性。
 
-**为什么重要：** 以可观测性筛选示范有助于发现成功但信息不足的数据，提升模仿学习训练集质量，并减少策略失败后的盲目采集。
+**为什么重要：** 可观测性筛选可补充仅按任务成功率选数据的做法，减少视觉或状态信息缺失造成的无效模仿，提升机器人训练数据质量。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 02:56
 
-## 11. [Imitative Autonomous Play for Robotic World Model Data Collection](https://arxiv.org/abs/2612.29261v1)
+## 7. [DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising](https://arxiv.org/abs/2612.29037v1)
 
-该工作研究用模仿式自主玩耍为机器人世界模型收集训练数据。世界模型可用于预测环境动态、改进策略和辅助评估，但其准确性依赖覆盖多样物理交互的数据；相比单纯依赖人工遥操作或缺乏目标的探索，论文把自主探索与模仿机制结合，面向更稳健的动态模型数据采集。候选摘要未提供最终覆盖率或精度提升数字，核心价值在数据采集机制。
+DirectAct 检视世界动作模型与视觉语言动作模型中流匹配动作专家的迭代去噪开销，提出确定性动作生成方法。它保留条件骨干和动作专家的原有架构，让动作专家直接预测完整动作块，而非经过多步去噪生成，以验证直接预测能否在降低计算量的同时维持控制性能；研究针对通用操作策略的推理瓶颈，关注动作块模型在实时闭环控制中的部署效率。
 
-**为什么重要：** 更自主且有引导的数据采集可减轻遥操作负担，并改善世界模型对多样物理交互的覆盖，为策略训练与评估打底。
+**为什么重要：** 省去迭代去噪直接生成动作块，有望缩短通用操作策略的推理延迟并降低算力需求，为高频实时闭环控制提供更简洁的实现。
+
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 00:11
+
+## 8. [亚马逊携手 Zipline，计划 2027 年在美国推出无人机订单配送](https://roboticsandautomationnews.com/2026/12/18/amazon-partners-with-zipline-to-launch-drone-delivery-services-in-2027/108989)
+
+亚马逊与自主无人机配送企业 Zipline 签署协议，计划自2027年起从美国部分配送站点运送客户订单，重点服务承诺30分钟内送达的 Amazon Now，部分当日达站点也将提供该选项。Zipline 将在选定站点建设配送基础设施，并依既有 FAA Part 135 认证运营；亚马逊 Prime Air 继续服务当日达及大型履约中心，公告时其已覆盖美国13个州，首批服务区域、站点数量和财务条款尚未披露。
+
+**为什么重要：** 该合作将专业无人机运营商接入零售履约网络，有助于检验自主配送在航线密度、站点集成和监管协同下的规模化能力。
+
+> 来源：Robotics & Automation News｜发布时间：2026-12-19 07:38
+
+## 9. [Imitative Autonomous Play for Robotic World Model Data Collection](https://arxiv.org/abs/2612.29261v1)
+
+Imitative Autonomous Play 从训练数据覆盖角度研究机器人世界模型构建，指出准确的动力学预测需要覆盖多样物理交互，而探索数据的采集方式会直接影响模型能力。该方法将自主玩耍用于世界模型数据收集，并引入模仿机制组织探索，以缓解真实机器人采集交互数据的负担；目标并非单独训练某项任务策略，而是为世界模型提供更丰富的动态经验，支持后续策略改进与评估。
+
+**为什么重要：** 以有组织的自主探索扩充物理交互覆盖，可减少真实机器人数据采集压力，并为世界模型评估和下游策略学习提供更全面的动态经验。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 01:55
 
-## 12. [DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network](https://arxiv.org/abs/2612.29191v1)
+## 10. [DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training](https://arxiv.org/abs/2612.29272v1)
 
-DualWM尝试让同一个扩散网络同时承担特征空间世界模型与视频世界模型：前者生成可供规划器与目标图像比较的特征，后者负责视频生成。该设计既保留特征预测的规划用途，也针对视频扩散每次预测需要数十步去噪、难以支撑大量候选比较的矛盾提出统一方案；其核心贡献是结合规划表征与可视化生成，而非单纯提高视频画质。
+DexLoop 是面向真实机器人策略后训练的异步边云学习系统，针对真实交互在时间、计算和人力上的高成本，将机器人端执行与云端学习解耦，使交互数据采集与策略更新能够异步推进。研究在单任务设置中开展评估，重点面向可部署策略的实际后训练流程，而非纯仿真基准；该系统旨在持续利用真实机器人经验，缩短执行与学习之间的等待。
 
-**为什么重要：** 统一特征规划与视频生成可让世界模型兼顾候选评估和结果可视化，为降低扩散模型在机器人规划中的使用成本提供思路。
+**为什么重要：** 异步边云后训练可提高真实机器人与算力的利用率，为策略持续吸收实机经验、缩短迭代周期提供可部署的基础设施思路。
+
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 01:58
+
+## 11. [DualWM: Feature-Space Planning and Video Generation from a Single Diffusion Network](https://arxiv.org/abs/2612.29191v1)
+
+DualWM 试图统一两类世界模型：特征空间模型便于规划器将预测与目标图像比较，却不能生成视频；视频扩散模型虽能生成视频，但每次预测需要多步去噪，难以支撑大量候选动作评估。该研究以单个扩散网络同时承担特征空间预测与视频生成，使同一模型兼顾规划所需的快速比较和可视化生成能力，为减少机器人世界模型在规划与生成之间的重复建模提供方向。
+
+**为什么重要：** 共享规划与视频生成模型可减少重复训练和多步预测开销，让世界模型同时服务候选动作评估与结果解释，提升机器人规划效率。
 
 > 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 01:21
 
-## 13. [MISUMI高管：人形机器人灵巧手规模化面临制造考验，早期工业场景或先用可换夹爪](https://roboticsandautomationnews.com/2026/12/17/humanoid-robot-hands-face-a-manufacturing-test-as-production-scales/108841)
+## 12. [WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming](https://arxiv.org/abs/2612.29333v1)
 
-MISUMI Americas工程与制造解决方案高级副总裁Todd Taylor表示，灵巧手需在狭小空间内集成电机、齿轮、传感器和布线，单手可增加20个以上自由度，双手在关节、传感与布线复杂度上可媲美机器人其余部分。他认为触觉尚难在可用成本下复现，拇指活动范围也难以紧凑复制；早期固定工位更适合简易可更换夹爪，五指手则适合跨任务操作及使用为人设计的工具。
+WISP 探索视觉语言模型能否把任务知识直接转化为灵巧手控制器，而不必在每个控制步都被查询。该 Weight Space Programming 方法让 VLM 从零设计小型神经网络并写出权重；每次 rollout 中，网络依据关节和触觉反馈控制灵巧手，rollout 之间再由 VLM 检查并修改策略，从而分离高层任务理解与低层闭环执行，生成轻量专用操作控制器。
 
-**为什么重要：** 该访谈从制造与维护视角划清了灵巧手和简易末端执行器的适用边界，为人形机器人量产及场景选择提供工程依据。
+**为什么重要：** 将大模型任务理解固化为可迭代修改的轻量控制网络，有望减少运行时大模型调用，并探索关节与触觉反馈驱动的灵巧操作新范式。
 
-> 来源：Robotics & Automation News｜发布时间：2026-12-18 02:14
+> 来源：arXiv Robotics｜VLA WM VLN Manipulation UAV｜发布时间：2026-12-18 02:31
 
-## 14. [Pneura开发柔性机械臂充电机器人Arc，可自动插拔家用电动车充电插头](https://roboticsandautomationnews.com/2026/12/17/pneura-develops-soft-robotic-arm-for-automatic-home-ev-charging/108888)
+## 13. [物理 AI 可解释性实验室 World Mechanics 获 3000 万美元种子前融资](https://roboticsandautomationnews.com/2026/12/18/world-mechanics-raises-30-million-to-investigate-how-physical-ai-models-work/108952)
 
-Pneura准备演示家用电动车充电机器人Arc，其柔性机械臂可自动插拔充电插头，并利用柔顺材料适应接触与车辆停放位置差异，初期计划支持特斯拉车型。系统结合多种感知方式、安全关键动作的本地控制和物理急停，用户可通过应用预约低价时段充电；Arc获评CES 2027创新奖车辆技术与先进出行类别荣誉产品，公司将在CES期间演示，售价与在线订购信息尚未公布。
+新成立的人工智能研究实验室 World Mechanics 获得3000万美元种子前融资，由 Andreessen Horowitz 领投，Radical Ventures、Toyota Ventures、Samsung Next 等参投，用于研究 AI 如何推理物理世界。团队将识别模型学到的概念、检查其在新情境中是否正确应用，并检查内部表征、追溯训练数据误差；实验曾发现行车记录仪视频模型似将雨刷运动理解为车辆横穿。实验室已有手术医疗和安全领域早期设计伙伴，计划开放研究方法与软件。
 
-**为什么重要：** 自动插拔把柔性机构、安全控制与家庭能源管理结合，展示了柔顺机器人在非精确停车条件下执行接触任务的落地路径。
+**为什么重要：** 物理 AI 的错误可能直接影响机器人、车辆和手术安全，可解释性工具有望发现常规测试遗漏的表征缺陷，但不能单独证明系统安全。
 
-> 来源：Robotics & Automation News｜发布时间：2026-12-18 06:37
+> 来源：Robotics & Automation News｜发布时间：2026-12-19 04:46
 
-## 15. [富士康就台湾英伟达芯片失窃报道配合警方调查](https://news.google.com/rss/articles/CBMixAFBVV95cUxOd1RtX1VUZjAzWEJkWXlILUp2RmNzSWFuTllvMVQwRU9FRzE3XzFLVlVWVjNHUWhKY1dDd05QMUdUWDVlOXpoeHpXZ2EzMUJPd1RDcUJDU0xkX3ZteXRjZi1ra2R5ak1icm1uZThtbHR2QkIxU2tPRXdadEFMeXBQVG04bFh1UGpGcUR0SDk3RzV6bGtDOElqVHdsZHpyb21UT083dHdESDdXaGktY3MtWU5qM2RyLUZDcFBsVXE4dzVXakFt?oc=5)
+## 14. [Style3D 将数字面料物理仿真拓展至机器人柔性物体操作训练](https://roboticsandautomationnews.com/2026/12/18/from-digital-fabrics-to-robot-training-style3d-explores-the-physics-of-deformable-objects/108953)
 
-路透社报道，富士康在传出英伟达芯片于台湾遭窃后，正配合警方调查。现有候选摘要仅确认配合调查这一进展，未披露失窃芯片的型号、数量、价值、具体地点、发生时间，以及是否涉及生产或出货，也未提供嫌疑人、追回情况或运营影响等信息，因此事件规模、责任归属与供应链后果仍无法判断，宜视为仍在调查中的消息，尚不足以评估其对相关芯片供应的实际影响。
+杭州仿真技术公司 Style3D 将数字面料与可变形物体物理研究延伸至机器人训练，2026年推出 SynReal 平台；其数据库包含数十万种面料及软材料的物理参数，可测量密度、强度和摩擦等属性。公司参与开源 Newton 物理引擎并提供布料—刚体交互求解器，还探索以仿真扩充真实数据、合成触觉与力信息，首批面向零售物流中的柔性包装和饮料容器，已披露与 Galbot、Hyper3D、Ace Robotics 的商业项目。
 
-**为什么重要：** 高端芯片关系机器人计算平台供应，虽影响尚不明确，事件仍提示产业关注硬件资产安全、供应链风险管理与备份机制。
+**为什么重要：** 高保真柔性体仿真可为衣物和包装等难建模对象提供可复现训练环境，但其实际价值仍取决于物理真实性及向实机迁移的效果。
 
-> 来源：Reuters｜发布时间：2026-12-17 19:49
+> 来源：Robotics & Automation News｜发布时间：2026-12-19 04:50
+
+## 15. [GUMA Robots 推出融合工厂图纸与空间地图的机器人自主巡检软件](https://roboticsandautomationnews.com/2026/12/18/guma-robots-introduces-software-for-autonomous-industrial-robot-fleets/108954)
+
+上海机器人系统企业 GUMA Robots 发布 GUMA Robots Studio，将 CAD 工厂图纸与机器人激光雷达地图结合，用于规划工业巡检路线并协同四足、人形机器人集群。平台基于 ROS 2，支持禁入区、减速区和充电站配置，适配 Unitree B2、B2-Ex、As2-W 等四足平台，可按硬件接入热成像、声学传感及仪表 OCR；应用包括工厂物流、变电站和阀门巡检，但公开可视化并非特定商业部署的独立验证。
+
+**为什么重要：** 该软件把多形态机器人接入既有工厂图纸、地图和巡检流程，降低逐任务改造门槛，但规模化价值仍需兼容硬件与真实部署验证。
+
+> 来源：Robotics & Automation News｜发布时间：2026-12-19 04:52
 
 ---
 
-生成时间：2026-12-18T14:51:00+08:00
+生成时间：2026-12-19T14:34:50+08:00
 
 本日报由自动化系统辅助整理，重要信息请以原始来源为准。
